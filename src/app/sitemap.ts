@@ -1,0 +1,47 @@
+import type { MetadataRoute } from "next";
+
+import { listAllPublished, listTags } from "@/lib/blog";
+import { LOCALES } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
+
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [posts, tags] = await Promise.all([listAllPublished(), listTags()]);
+
+  const staticPages = LOCALES.flatMap((locale) => [
+    {
+      url: `${SITE_URL}/${locale}`,
+      changeFrequency: "weekly" as const,
+      priority: 1,
+      alternates: {
+        languages: { ru: `${SITE_URL}/ru`, en: `${SITE_URL}/en` },
+      },
+    },
+    {
+      url: `${SITE_URL}/${locale}/about`,
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+      alternates: {
+        languages: { ru: `${SITE_URL}/ru/about`, en: `${SITE_URL}/en/about` },
+      },
+    },
+  ]);
+
+  const articles = posts.map((post) => ({
+    url: `${SITE_URL}/${post.locale}/blog/${post.slug}`,
+    lastModified: new Date(post.updated_at ?? post.published_at),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const tagPages = LOCALES.flatMap((locale) =>
+    tags.map((tag) => ({
+      url: `${SITE_URL}/${locale}/tag/${tag.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.3,
+    })),
+  );
+
+  return [...staticPages, ...articles, ...tagPages];
+}

@@ -1,0 +1,163 @@
+# vatyutov.com
+
+Двуязычный блог (RU + EN) Дмитрия Ватютова. Next.js на Vercel, контент — в
+схеме `blog` того же проекта Supabase, что и [VYUD Publisher](https://publisher.vyud.tech).
+
+Публикация статьи = одна строка в `blog.posts` + один вызов `/api/revalidate`.
+Передеплой не нужен.
+
+## Стек
+
+- Next.js 16 (App Router) + TypeScript + Tailwind v4
+- Supabase (PostgreSQL) — схема `blog`, чтение анон-ключом через RLS
+- Vercel: хостинг, билды, CDN, Web Analytics
+- Cloudflare: только регистратор и DNS (записи **DNS only**, не proxied)
+
+## Маршруты
+
+| Путь | Что |
+|---|---|
+| `/` | 307 на `/ru` или `/en` по `Accept-Language` (`src/proxy.ts`) |
+| `/[locale]` | лента статей локали |
+| `/[locale]/blog/[slug]` | статья |
+| `/[locale]/tag/[tag]` | лента по тегу |
+| `/[locale]/about` | о себе |
+| `/rss/ru.xml`, `/rss/en.xml` | RSS, отдельно на язык |
+| `/sitemap.xml`, `/robots.txt` | генерируются из БД |
+| `/og/default.png` | дефолтная og-картинка |
+| `POST /api/revalidate` | сброс кэша по секрету в заголовке |
+
+## Локальный запуск
+
+```bash
+cp .env.example .env.local   # заполнить значения
+npm install
+npm run dev
+```
+
+Переменные окружения:
+
+| Переменная | Где нужна | Что это |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | клиент + сервер | URL проекта Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | клиент + сервер | анон-ключ; публичен по устройству, RLS отдаёт только опубликованное |
+| `NEXT_PUBLIC_SITE_URL` | сборка | канонический адрес: `https://vatyutov.com` |
+| `REVALIDATE_SECRET` | только сервер | общий секрет с BlogAdapter в Publisher |
+
+Сервис-роль ключ сайту **не нужен**: он только читает, и читает ровно то, что
+видит любой посетитель. `npm run verify:bundle` после сборки проверяет, что ни
+имя, ни значение серверного секрета не уехали в клиентский бандл.
+
+## Как опубликовать статью одним SQL-запросом
+
+Выполнить в Supabase SQL Editor (или через MCP) — схема `blog`, запись только
+сервисной ролью:
+
+```sql
+insert into blog.posts (locale, slug, title, excerpt, body_md, status, published_at, reading_time_min)
+values (
+  'ru',
+  'kak-ya-perestal-boyatsya-evals',
+  'Как я перестал бояться evals',
+  'Короткий лид на пару предложений — он же description и текст в ленте.',
+  $md$
+## Подзаголовок
+
+Обычный markdown. Ссылки, списки, таблицы, блоки кода — всё поддерживается.
+$md$,
+  'published',
+  now(),
+  6
+);
+```
+
+Затем сбросить кэш:
+
+```bash
+curl -X POST https://vatyutov.com/api/revalidate \
+  -H "x-revalidate-secret: $REVALIDATE_SECRET" \
+  -H "content-type: application/json" \
+  -d '{"paths":["/ru","/ru/blog/kak-ya-perestal-boyatsya-evals"]}'
+```
+
+Статья появится на сайте за несколько секунд. `paths` можно не передавать
+вовсе — тогда сбросится только тег данных, и страницы подтянут свежий текст
+при следующем заходе.
+
+### Подводные камни
+
+- `published_at` обязателен при `status='published'` — это отдельный CHECK в
+  схеме. Без него RLS-политика (`published_at <= now()`) молча спрятала бы
+  статью, и искать причину пришлось бы долго.
+- `published_at` в будущем — валидный способ отложить публикацию: строка есть,
+  но публике не видна до наступления времени.
+- Уникальность — по паре `(locale, slug)`. Один и тот же slug на RU и EN жить
+  может и должен.
+
+### Перевод
+
+Обе версии связываются общим `translation_group`. Переключатель языка в шапке
+показывается **только** если парная статья существует и опубликована.
+
+```sql
+-- EN-версия существующей RU-статьи
+insert into blog.posts (translation_group, locale, slug, title, excerpt, body_md, status, published_at)
+select translation_group, 'en', 'how-i-stopped-worrying-about-evals', 'How I stopped worrying about evals',
+       'Short lead.', $md$## Subheading
+
+Markdown here.$md$, 'published', now()
+from blog.posts
+where locale = 'ru' and slug = 'kak-ya-perestal-boyatsya-evals';
+```
+
+### Теги
+
+```sql
+insert into blog.tags (slug, name_ru, name_en) values ('evals', 'Evals', 'Evals')
+on conflict (slug) do nothing;
+
+insert into blog.post_tags (post_id, tag_id)
+select p.id, t.id
+from blog.posts p, blog.tags t
+where p.locale = 'ru' and p.slug = 'kak-ya-perestal-boyatsya-evals' and t.slug = 'evals'
+on conflict do nothing;
+```
+
+## Схема БД
+
+Миграции — в `migrations/`, у каждой есть `_rollback.sql`.
+
+- `0001_blog_schema.sql` — схема `blog`: `posts`, `tags`, `post_tags`, индексы,
+  триггер `updated_at`, гранты, RLS. **Применена.**
+- `0002_publisher_blog_channel.sql` — две nullable-колонки в `public` для
+  этапа 2 (канал `blog` внутри Publisher). Пока не применена.
+
+RLS: `anon` видит только `status='published' and published_at <= now()`.
+Запись — исключительно `service_role`.
+
+Схема `blog` должна быть в списке **Supabase → Data API → Exposed schemas**,
+иначе анон-ключ получает `PGRST106 Invalid schema: blog` и сайт не собирается.
+
+## Кэш и ревалидация
+
+Страницы статические с фолбэком `revalidate = 3600`. Запросы к Supabase
+помечены тегом `blog:posts`, и `/api/revalidate` сбрасывает **и** тег данных,
+**и** переданные пути. Сбрасывать только пути недостаточно: страница
+перерисовалась бы, подставив в себя тот же закэшированный ответ PostgREST.
+
+Отсюда же требование к DNS: записи на Vercel держим **DNS only**. Проксирование
+Cloudflare добавляет второй слой кэша, из-за которого ревалидация перестаёт
+быть видимой посетителям.
+
+## Проверка после деплоя
+
+```bash
+curl -sI https://vatyutov.com | grep -i "server\|cf-cache-status"   # ждём Vercel, не cf-cache-status
+curl -sI https://www.vatyutov.com | head -1                          # ждём 308
+npm run verify                                                       # сборка + проверка бандла
+```
+
+## Что здесь НЕ живёт
+
+Админка, комментарии, поиск, email-подписка. Старая статическая версия сайта
+лежит в `legacy/` — она больше никуда не деплоится.

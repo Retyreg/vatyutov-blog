@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I shipped 6 AI products solo in 9 months — Dmitry Vatyutov</title>
+  <meta name="description" content="What a flopped flagship and a forgotten weekend bot taught me about product judgment when building gets cheap." />
+  <meta name="theme-color" content="#0D1926" />
+  <link rel="canonical" href="https://vatyutov.com/writing/six-ai-products-solo.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="I shipped 6 AI products solo in 9 months. The hard part wasn't the code." />
+  <meta property="og:description" content="What a flopped flagship and a forgotten weekend bot taught me about product judgment in the AI era." />
+  <meta property="og:type" content="article" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1926'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='18' fill='white' text-anchor='middle'%3EV%3C/text%3E%3Ccircle cx='24' cy='8' r='4' fill='%230D7EFF'/%3E%3C/svg%3E" />
+
+  <style>
+    .article {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 120px 24px 96px;
+    }
+    .article__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      opacity: 0.7;
+      margin-bottom: 40px;
+    }
+    .article__back:hover { opacity: 1; }
+    .article__meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 16px;
+    }
+    .article h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.1;
+      margin: 0 0 32px;
+      letter-spacing: -0.01em;
+    }
+    .article__lead {
+      font-size: 20px;
+      line-height: 1.55;
+      opacity: 0.85;
+      margin-bottom: 40px;
+    }
+    .article__body p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin: 0 0 24px;
+    }
+    .article__body h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.2;
+      margin: 48px 0 20px;
+      letter-spacing: -0.01em;
+    }
+    .article__body strong { font-weight: 700; }
+    .article__body em { font-style: italic; }
+    .article__body blockquote {
+      margin: 32px 0;
+      padding: 4px 0 4px 24px;
+      border-left: 3px solid var(--c-primary, #0D7EFF);
+      font-size: 20px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .article__sign {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(128,128,128,0.25);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .article__sign a { font-weight: 600; color: var(--c-primary, #0D7EFF); text-decoration: underline; text-underline-offset: 3px; }
+    .article__back { color: var(--c-text); }
+  </style>
+</head>
+<body>
+
+  <article class="article">
+    <a href="../index.html#writing" class="article__back">← Dmitry Vatyutov</a>
+
+    <div class="article__meta">Essay · Building in public</div>
+    <h1>I shipped 6 AI products solo in 9 months. The hard part wasn't the code.</h1>
+
+    <p class="article__lead">
+      My flagship — a full B2B SaaS I spent three months on — got almost no external
+      users. A bot I built over a weekend and half-forgot pulled 49 of them, with zero
+      marketing spend. That gap is the most useful thing I learned all year.
+    </p>
+
+    <div class="article__body">
+      <p>
+        Over nine months I built six AI products on my own: an LMS, a content engine,
+        a sales agent, a hiring tool, a CRM, and a frontline-training app. One shared
+        FastAPI + Supabase backend, all of it in public on GitHub. Claude Code wrote
+        most of the code. I made the decisions.
+      </p>
+
+      <p>
+        For most of my career, shipping was the bottleneck. You scoped tightly because
+        every feature cost engineering weeks. Roadmaps were really just queues — an
+        honest admission that you couldn't build everything, so you ranked. That
+        constraint did a lot of quiet work: it forced you to choose.
+      </p>
+
+      <p>
+        That constraint is mostly gone. When I can stand up a working product in days,
+        "can we build it" stops being an interesting question. We can. The question
+        underneath it — the one the old constraint was answering for me — is suddenly
+        naked: <strong>should this exist, and who is it for?</strong>
+      </p>
+
+      <h2>The flagship taught me nothing. The flop did.</h2>
+
+      <p>
+        My flagship was the impressive one. Clean architecture, real B2B feature set,
+        the thing I'd show another engineer. I was proud of the stack. Then I opened
+        the analytics and there was nothing there — a handful of logins, all mine.
+      </p>
+
+      <p>
+        The weekend bot was the embarrassing one. Built fast, barely designed, solving
+        one narrow annoyance for one narrow group of people. 49 of them found it and
+        used it. I hadn't spent a rouble telling anyone it existed.
+      </p>
+
+      <p>
+        The difference wasn't quality of code — the flagship was better code. The
+        difference was that the bot answered a question someone was already asking, in
+        a place they already were. The flagship answered a question I found interesting.
+      </p>
+
+      <blockquote>
+        When building costs collapse, the cost of building the wrong thing doesn't go
+        down. It goes up — because now you can do it six times before you notice.
+      </blockquote>
+
+      <h2>The demo is not the product</h2>
+
+      <p>
+        I see the same pattern from the other side, in the enterprise AI work I've done.
+        A team gets a model to do something impressive in a meeting, everyone claps, and
+        the project is declared real. Then the slow part starts: who actually uses this,
+        how does it reach them, and how do we know when it quietly breaks?
+      </p>
+
+      <p>
+        Distribution and evals were the product the whole time. The demo was just the
+        part that was easy to be excited about. AI made demos almost free, which means
+        the demo now tells you even less than it used to.
+      </p>
+
+      <h2>What I'd do differently — and am</h2>
+
+      <p>
+        <strong>Decide distribution before building.</strong> Not "we'll figure out
+        growth later." If I can't name where the first ten users come from, the product
+        isn't ready to be built, however cheap building has become.
+      </p>
+
+      <p>
+        <strong>Write the eval before the feature.</strong> A feature without an eval is
+        a guess wearing a deadline. With evals, a model swap is a measurable decision
+        instead of a vibe; without them, you find out something regressed from a user,
+        weeks late.
+      </p>
+
+      <p>
+        <strong>Kill faster.</strong> Of the six, the honest answer is that two earn
+        their keep. The discipline now isn't building more — it's being willing to
+        delete the impressive thing that nobody needed.
+      </p>
+
+      <p>
+        I used to think judgment was the soft part of product management, the stuff you
+        added once the hard engineering was done. It turns out judgment <em>was</em> the
+        hard part. The tools just got good enough to make that obvious.
+      </p>
+
+      <div class="article__sign">
+        <p>
+          I'm Dmitry — a product leader who ships AI products solo. I write about this
+          as I go. If you're building something similar, or hiring for it, I'd like to
+          hear about it: <a href="../index.html#contact">get in touch</a>.
+        </p>
+        <p style="opacity:0.7;">
+          What's the most expensive "we built it, nobody came" lesson from your own AI projects?
+        </p>
+      </div>
+    </div>
+  </article>
+
+</body>
+</html>

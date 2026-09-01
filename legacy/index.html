@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">Dmitry Vatyutov — AI Product Leader</title>
+  <meta name="description" data-i18n-attr="content" data-i18n="meta.description" content="Product leader who ships AI products solo. One exit, 275K users, 150+ teams mentored, 6 AI products built hands-on with Claude Code." />
+  <meta name="theme-color" content="#0D1926" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dmitry Vatyutov — AI Product Leader" />
+  <meta property="og:description" content="Product leader who ships AI products solo. One exit, 275K users, 6 AI products built hands-on with Claude Code." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1926'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='18' fill='white' text-anchor='middle'%3EV%3C/text%3E%3Ccircle cx='24' cy='8' r='4' fill='%230D7EFF'/%3E%3C/svg%3E" />
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(108977093, "init", {
+        clickmap:true,
+        ssr:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+    });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/108977093" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+
+  <!-- ==================== NAV ==================== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark">
+          <span class="brand__v">V</span>
+          <span class="brand__dot"></span>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Dmitry Vatyutov</span>
+          <span class="brand__sub" data-i18n="nav.role">AI Product Leader</span>
+        </span>
+      </a>
+
+      <nav class="nav__links">
+        <a href="#vision" data-i18n="nav.vision">Approach</a>
+        <a href="#traction" data-i18n="nav.traction">Work</a>
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#tech" data-i18n="nav.tech">Code</a>
+        <a href="#writing" data-i18n="nav.blog">Writing</a>
+
+        <!-- Language switcher (minimal text toggle) -->
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-switch__sep">/</span>
+          <button class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+
+        <a href="#contact" class="nav__cta">✉️ <span data-i18n="nav.cta">Get in touch</span></a>
+      </nav>
+
+      <button class="nav__burger" aria-label="Toggle menu" id="burger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        <span data-i18n="hero.badge">Building AI products solo, in public</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span data-i18n="hero.title1">I ship AI products solo.</span><br />
+        <span class="hero__title--accent" data-i18n="hero.title2">The hard part was never the code.</span>
+      </h1>
+
+      <p class="hero__subtitle" data-i18n="hero.subtitle" data-i18n-html="true">
+        Eleven years building products across FinTech, EdTech, and enterprise.
+        One exit, 275K users in 69 countries, 150+ teams mentored. In the last
+        nine months I built <strong>6 AI products hands-on with Claude Code</strong>
+        — and learned that when building gets cheap, judgment becomes the whole job.
+      </p>
+
+      <div class="hero__actions">
+        <a href="https://calendly.com/vatyutov/aiproductlead" target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+          ✉️ <span data-i18n="hero.cta1">Get in touch</span>
+        </a>
+        <a href="#traction" class="btn btn--ghost" data-i18n="hero.cta2">See my work</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__value">6</div>
+          <div class="stat__label" data-i18n="hero.stat1">AI products shipped solo</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">275K</div>
+          <div class="stat__label" data-i18n="hero.stat2">users scaled</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">69</div>
+          <div class="stat__label" data-i18n="hero.stat3">countries reached</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">150+</div>
+          <div class="stat__label" data-i18n="hero.stat4">teams mentored</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__glow" aria-hidden="true"></div>
+  </section>
+
+  <!-- ==================== APPROACH (how I think) ==================== -->
+  <section class="section" id="vision">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="vision.kicker">How I think</span>
+        <h2 class="section__title" data-i18n="vision.title" data-i18n-html="true">When building gets cheap, <em>judgment</em> is the job.</h2>
+      </div>
+
+      <div class="vision">
+        <div class="vision__card">
+          <div class="vision__num">01</div>
+          <h3 class="vision__title" data-i18n="vision.card1.title">Shipping isn't the bottleneck</h3>
+          <p data-i18n="vision.card1.text">Claude Code writes the code. So the question stopped being "can we build it" and became "should this exist, and who is it for." That selection is the work now.</p>
+        </div>
+
+        <div class="vision__card vision__card--accent">
+          <div class="vision__num">02</div>
+          <h3 class="vision__title" data-i18n="vision.card2.title">The demo is not the product</h3>
+          <p data-i18n="vision.card2.text">In enterprise AI, teams celebrate the demo — then find out distribution and evals were the actual product. I build for the second part.</p>
+        </div>
+
+        <div class="vision__card">
+          <div class="vision__num">03</div>
+          <h3 class="vision__title" data-i18n="vision.card3.title">Evals over vibes</h3>
+          <p data-i18n="vision.card3.text">A feature without an eval is a guess. I write the eval before the feature, so I know whether a model change helped or quietly broke something.</p>
+        </div>
+
+        <div class="vision__card">
+          <div class="vision__num">04</div>
+          <h3 class="vision__title" data-i18n="vision.card4.title">Teaching keeps me honest</h3>
+          <p data-i18n="vision.card4.text">Explaining product to 150+ teams forces the thinking to be simple enough to be true. If I can't teach it, I don't understand it yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WORK (what's shipped) ==================== -->
+  <section class="section section--alt" id="traction">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="traction.kicker">Work</span>
+        <h2 class="section__title" data-i18n="traction.title">What I've actually shipped.</h2>
+        <p class="section__lead" data-i18n="traction.lead">I don't talk about AI products in the abstract. I build them, ship them, and read the analytics — including for the ones that flopped. Every link below is a live deployment.</p>
+      </div>
+
+      <div class="traction">
+        <div class="traction__metric">
+          <div class="traction__number">6</div>
+          <div class="traction__label" data-i18n="traction.m1.label">AI products, solo</div>
+          <div class="traction__detail" data-i18n="traction.m1.detail">LMS, Publisher, Sales, Hire, CRM, Frontline — one shared FastAPI + Supabase backend, built in 9 months.</div>
+        </div>
+
+        <div class="traction__metric">
+          <div class="traction__number">12</div>
+          <div class="traction__label" data-i18n="traction.m2.label">Public repositories</div>
+          <div class="traction__detail" data-i18n="traction.m2.detail" data-i18n-html="true">Build-in-public ethos. Source on GitHub: <a href="https://github.com/Retyreg" target="_blank" rel="noopener">@Retyreg</a></div>
+        </div>
+
+        <div class="traction__metric">
+          <div class="traction__number">5d</div>
+          <div class="traction__label" data-i18n="traction.m3.label">From idea to MVP</div>
+          <div class="traction__detail" data-i18n="traction.m3.detail">AI-orchestrated sprint. Proven inside a bank — time-to-market cut 6×.</div>
+        </div>
+
+        <div class="traction__metric">
+          <div class="traction__number">90%</div>
+          <div class="traction__label" data-i18n="traction.m4.label">NPS on an internal AI marketplace</div>
+          <div class="traction__detail" data-i18n="traction.m4.detail">The AI &amp; Product Services marketplace I built and ran at OTP Bank.</div>
+        </div>
+      </div>
+
+      <div class="traction__milestones">
+        <h3 class="traction__h3" data-i18n="traction.milestones">Milestones</h3>
+        <ul>
+          <li><span class="ms__date">2024 Q3</span> <span data-i18n="traction.ms1">VYUD AI Telegram bot launched on aiogram + GPT-4o + Whisper.</span></li>
+          <li><span class="ms__date">2024 Q4</span> <span data-i18n="traction.ms2">Streamlit MVP shipped at app.vyud.online; Telegram Stars payments live.</span></li>
+          <li><span class="ms__date">2025 Q1</span> <span data-i18n="traction.ms3">Multi-question types + SCORM 1.2 export — B2B unlock for HR.</span></li>
+          <li><span class="ms__date">2025 Q2</span> <span data-i18n="traction.ms4">VYUD Publisher (SvelteKit + 11 LLMs) live at publisher.vyud.tech.</span></li>
+          <li><span class="ms__date">2025 Q3</span> <span data-i18n="traction.ms5">CRM + UTM funnel + referral system (20% commission, 3 months).</span></li>
+          <li><span class="ms__date">2026 Q1</span> <span data-i18n="traction.ms6">Migration to React + TypeScript Mini App; Frontline pilot in HoReCa.</span></li>
+          <li><span class="ms__date">2026 Q2</span> <strong data-i18n="traction.ms7">Six AI products in production; building and writing in public.</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUCTS ==================== -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="products.kicker">Products</span>
+        <h2 class="section__title" data-i18n="products.title">Six products. One backend. Built solo.</h2>
+        <p class="section__lead" data-i18n="products.lead">Same AI core, same auth, same Supabase across all six. When a new product costs days, the hard call is which ones deserve to exist.</p>
+      </div>
+
+      <div class="products">
+        <article class="product">
+          <div class="product__icon" style="--accent:#0D7EFF;">L</div>
+          <h3 class="product__name">VYUD LMS</h3>
+          <p class="product__desc" data-i18n="products.lms">Knowledge graph + AI tutor + SM-2 spaced repetition. Adaptive learning track from any source material.</p>
+          <div class="product__meta">
+            <span class="product__tag product__tag--live">● <span data-i18n="status.live">Live</span></span>
+            <span class="product__url">lms.vyud.online</span>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product__icon" style="--accent:#7C3AED;">P</div>
+          <h3 class="product__name">VYUD Publisher</h3>
+          <p class="product__desc" data-i18n="products.publisher">SvelteKit + FastAPI content engine. 11 LLMs, auto-posting to Telegram and LinkedIn. Content ops on autopilot.</p>
+          <div class="product__meta">
+            <span class="product__tag product__tag--live">● <span data-i18n="status.live">Live</span></span>
+            <span class="product__url">publisher.vyud.tech</span>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product__icon" style="--accent:#10B981;">S</div>
+          <h3 class="product__name">VYUD Sales</h3>
+          <p class="product__desc" data-i18n="products.sales">AI sales agent that qualifies prospects, runs SaaS demos, and hands off warm leads to a human closer.</p>
+          <div class="product__meta">
+            <span class="product__tag product__tag--live">● <span data-i18n="status.live">Live</span></span>
+            <span class="product__url">sales.vyud.tech</span>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product__icon" style="--accent:#F59E0B;">H</div>
+          <h3 class="product__name">VYUD Hire</h3>
+          <p class="product__desc" data-i18n="products.hire">Interactive interviews and skill assessments from any JD. Cuts HR screening from days to minutes.</p>
+          <div class="product__meta">
+            <span class="product__tag product__tag--dev">◐ <span data-i18n="status.dev">In development</span></span>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product__icon" style="--accent:#EF4444;">C</div>
+          <h3 class="product__name">VYUD CRM</h3>
+          <p class="product__desc" data-i18n="products.crm">Lead, payment, and reminder pipeline integrated with the bot and the LMS. Built for solo founders and small teams.</p>
+          <div class="product__meta">
+            <span class="product__tag product__tag--live">● <span data-i18n="status.live">Live</span></span>
+            <span class="product__url">crm.vyud.online</span>
+          </div>
+        </article>
+
+        <article class="product">
+          <div class="product__icon" style="--accent:#06B6D4;">F</div>
+          <h3 class="product__name">VYUD Frontline</h3>
+          <p class="product__desc" data-i18n="products.frontline">SOPs, micro-quizzes, and certificates for HoReCa and Retail. Telegram-native — meets workers where they already are.</p>
+          <div class="product__meta">
+            <span class="product__tag product__tag--pilot">◑ <span data-i18n="status.pilot">Pilot</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section section--alt" id="about">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="about.kicker">About</span>
+        <h2 class="section__title" data-i18n="about.title">How I got here.</h2>
+      </div>
+
+      <div class="about">
+        <div class="about__col">
+          <p data-i18n="about.p1" data-i18n-html="true">I'm Dmitry — an AI Product Leader with <strong>11+ years building B2B SaaS</strong> across FinTech, EdTech, Smart City, and HoReCa. Built four product teams, mentored 150+ teams, and shipped to 69 countries.</p>
+          <p data-i18n="about.p2" data-i18n-html="true">At <strong>OTP Bank</strong> I led AI Discovery: built a RAG system on the corporate knowledge base, deployed multi-agent assistants, and ran an internal AI marketplace at 90% NPS. Top-5 speaker at ProductConf 2025.</p>
+        </div>
+
+        <div class="about__col">
+          <p data-i18n="about.p3" data-i18n-html="true">As <strong>CPO at Sergek</strong> (Smart City SaaS, Kazakhstan) I audited 8 products, cut legacy by 50%, deployed Computer Vision on millions of camera records, and ran international pilots in the Philippines, Indonesia, and Thailand.</p>
+          <p data-i18n="about.p4" data-i18n-html="true">Before that I co-founded <strong>Doshkola Tilly</strong> and scaled it single-handedly to <strong>275K+ users across 69 countries</strong>, 4× revenue, and an exit. I also teach founders to ship with AI — which keeps my own thinking honest.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline__item">
+          <div class="timeline__period">2025 — <span data-i18n="time.present">Present</span></div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r1.role">Founder · VYUD AI</h3>
+            <p class="timeline__org" data-i18n="exp.r1.org">Solo founder · remote</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2023 — 2026</div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r2.role">Transformation &amp; AI Discovery Lead · OTP Bank</h3>
+            <p class="timeline__org" data-i18n="exp.r2.org">RAG, multi-agent systems, AI marketplace · 90% NPS</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2022 — 2023</div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r3.role">Chief Product Officer · Sergek Development</h3>
+            <p class="timeline__org" data-i18n="exp.r3.org">Smart City SaaS · 8-product portfolio · SE Asia pilots</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2022 — <span data-i18n="time.present">Present</span></div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r4.role">Lead Acceleration Coach · Astana Hub</h3>
+            <p class="timeline__org" data-i18n="exp.r4.org">15 startups doubled MRR · 13 closed pre-seed</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2020 — 2022</div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r5.role">Co-founder &amp; CPO · Doshkola Tilly</h3>
+            <p class="timeline__org" data-i18n="exp.r5.org">EdTech · 275K+ users · 69 countries · 4× revenue · exit</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2020 — 2022</div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r6.role">Product Mentor · FRII (IIDF)</h3>
+            <p class="timeline__org">Heineken · Sber · MTS · X5 · Beeline</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2018 — 2020</div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r7.role">Senior Product Owner · r_keeper</h3>
+            <p class="timeline__org" data-i18n="exp.r7.org">SaaS HoReCa · on-prem → SaaS migration · 5,000+ accounts</p>
+          </div>
+        </article>
+
+        <article class="timeline__item">
+          <div class="timeline__period">2016 — 2018</div>
+          <div class="timeline__body">
+            <h3 class="timeline__role" data-i18n="exp.r8.role">Head of Product · Service Plus</h3>
+            <p class="timeline__org" data-i18n="exp.r8.org">Agile transformation in 9 months</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CODE / TECH ==================== -->
+  <section class="section" id="tech">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="tech.kicker">Build in public</span>
+        <h2 class="section__title" data-i18n="tech.title">Code &amp; stack.</h2>
+        <p class="section__lead" data-i18n="tech.lead" data-i18n-html="true">Public source on GitHub <a class="link" href="https://github.com/Retyreg" target="_blank" rel="noopener">@Retyreg</a>. A product leader who writes the code.</p>
+      </div>
+
+      <div class="repos">
+        <a class="repo" href="https://github.com/Retyreg/vyud-ai" target="_blank" rel="noopener">
+          <div class="repo__head"><span class="repo__icon">⚙️</span><span class="repo__lang">Python</span></div>
+          <h3 class="repo__name">vyud-ai</h3>
+          <p class="repo__desc" data-i18n="repo.vyud-ai">Core: Automated Instructional Design Agent. The AI engine behind every product.</p>
+          <span class="repo__link">github.com/Retyreg/vyud-ai →</span>
+        </a>
+
+        <a class="repo" href="https://github.com/Retyreg/vyud-lms" target="_blank" rel="noopener">
+          <div class="repo__head"><span class="repo__icon">🎓</span><span class="repo__lang">Python</span></div>
+          <h3 class="repo__name">vyud-lms</h3>
+          <p class="repo__desc" data-i18n="repo.vyud-lms">Learning Management System with knowledge graph and SM-2 spaced repetition.</p>
+          <span class="repo__link">github.com/Retyreg/vyud-lms →</span>
+        </a>
+
+        <a class="repo" href="https://github.com/Retyreg/vyud-crm" target="_blank" rel="noopener">
+          <div class="repo__head"><span class="repo__icon">📇</span><span class="repo__lang">Python</span></div>
+          <h3 class="repo__name">vyud-crm</h3>
+          <p class="repo__desc" data-i18n="repo.vyud-crm">Lead, payment, and reminder pipeline integrated with the bot and LMS.</p>
+          <span class="repo__link">github.com/Retyreg/vyud-crm →</span>
+        </a>
+
+        <a class="repo" href="https://github.com/Retyreg/vyud-AI-landing" target="_blank" rel="noopener">
+          <div class="repo__head"><span class="repo__icon">🌐</span><span class="repo__lang">HTML</span></div>
+          <h3 class="repo__name">vyud-AI-landing</h3>
+          <p class="repo__desc" data-i18n="repo.vyud-landing">Public landing page — VYUD AI for B2B and B2C audiences.</p>
+          <span class="repo__link">github.com/Retyreg/vyud-AI-landing →</span>
+        </a>
+
+        <a class="repo" href="https://github.com/Retyreg/Vyud-Design" target="_blank" rel="noopener">
+          <div class="repo__head"><span class="repo__icon">🎨</span><span class="repo__lang">HTML</span></div>
+          <h3 class="repo__name">Vyud-Design</h3>
+          <p class="repo__desc" data-i18n="repo.vyud-design">Cross-product design system: tokens, components, brand identity.</p>
+          <span class="repo__link">github.com/Retyreg/Vyud-Design →</span>
+        </a>
+
+        <a class="repo" href="https://github.com/Retyreg/mari-lingo-bot" target="_blank" rel="noopener">
+          <div class="repo__head"><span class="repo__icon">🌍</span><span class="repo__lang">Python</span></div>
+          <h3 class="repo__name">mari-lingo-bot</h3>
+          <p class="repo__desc" data-i18n="repo.mari-bot">AI-powered Telegram bot for learning the Mari language. RAG + ChromaDB + Groq.</p>
+          <span class="repo__link">github.com/Retyreg/mari-lingo-bot →</span>
+        </a>
+      </div>
+
+      <div class="repos__cta">
+        <a href="https://github.com/Retyreg" target="_blank" rel="noopener" class="btn btn--ghost" data-i18n="tech.allRepos">See all 12 repositories on GitHub →</a>
+      </div>
+
+      <div class="stack">
+        <h3 class="stack__title" data-i18n="stack.title">Production stack</h3>
+        <div class="stack__grid">
+          <div class="stack__col">
+            <div class="stack__cat" data-i18n="stack.ai">AI &amp; LLM</div>
+            <p>GPT-4o · Claude 4 · Gemini · Qwen · DeepSeek · LiteLLM · LangChain · LlamaIndex · RAG · vector DBs · Whisper · Vision OCR · multi-agent.</p>
+          </div>
+          <div class="stack__col">
+            <div class="stack__cat" data-i18n="stack.backend">Backend</div>
+            <p>Python · FastAPI · aiogram · Supabase (PostgreSQL with RLS) · Alembic · async pipelines · OpenRouter · Telegram Stars.</p>
+          </div>
+          <div class="stack__col">
+            <div class="stack__cat" data-i18n="stack.frontend">Frontend</div>
+            <p>React + TypeScript · Next.js · Vite · SvelteKit · Streamlit · Tailwind · Telegram Mini Apps.</p>
+          </div>
+          <div class="stack__col">
+            <div class="stack__cat" data-i18n="stack.devops">DevOps</div>
+            <p>Ubuntu VPS · Nginx · systemd · Certbot · GitHub Actions CI/CD · Vercel · GitHub Pages.</p>
+          </div>
+          <div class="stack__col">
+            <div class="stack__cat" data-i18n="stack.product">Product</div>
+            <p data-i18n="stack.productItems">Discovery · CustDev · JTBD · CJM · Unit economics · Metric Tree · Lean MVP · A/B testing.</p>
+          </div>
+          <div class="stack__col">
+            <div class="stack__cat" data-i18n="stack.tooling">AI tooling</div>
+            <p data-i18n="stack.toolingItems">Claude Code · Cursor · Gemini CLI · n8n · Make · custom prompt pipelines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WRITING ==================== -->
+  <section class="section section--alt" id="writing">
+    <div class="container">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="writing.kicker">Writing</span>
+        <h2 class="section__title" data-i18n="writing.title">Notes on building with AI.</h2>
+        <p class="section__lead" data-i18n="writing.lead">Model releases through a product lens, evals, teardowns, and what shipping solo actually teaches you. Opinion over news — the news is everywhere in an hour.</p>
+      </div>
+
+      <div class="repos">
+        <a class="repo" href="writing/six-ai-products-solo.html">
+          <div class="repo__head"><span class="repo__icon">✍️</span><span class="repo__lang" data-i18n="writing.a1.tag">Essay</span></div>
+          <h3 class="repo__name" data-i18n="writing.a1.title">I shipped 6 AI products solo in 9 months. The hard part wasn't the code.</h3>
+          <p class="repo__desc" data-i18n="writing.a1.desc">What a flopped flagship and a forgotten weekend bot taught me about product judgment when building gets cheap.</p>
+          <span class="repo__link" data-i18n="writing.read">Read →</span>
+        </a>
+      </div>
+
+      <div class="section__head" style="margin-top:56px;">
+        <h2 class="section__title" data-i18n="social.title">Where else I share.</h2>
+      </div>
+
+      <div class="socials">
+        <a class="social social--linkedin" href="https://www.linkedin.com/in/dmitryvatyutov/" target="_blank" rel="noopener">
+          <div class="social__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </div>
+          <div class="social__body">
+            <div class="social__name">LinkedIn</div>
+            <div class="social__handle">in/dmitryvatyutov</div>
+            <div class="social__desc" data-i18n="social.linkedin">Long-form posts on AI product strategy, evals, and founder lessons.</div>
+          </div>
+          <div class="social__arrow">→</div>
+        </a>
+
+        <a class="social social--telegram" href="https://t.me/+qj2pN0XHUnk3Njhi" target="_blank" rel="noopener">
+          <div class="social__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            </svg>
+          </div>
+          <div class="social__body">
+            <div class="social__name">Telegram</div>
+            <div class="social__handle">@vatyutov_channel</div>
+            <div class="social__desc" data-i18n="social.telegram">Daily build-in-public notes. Bugs, wins, and product decisions.</div>
+          </div>
+          <div class="social__arrow">→</div>
+        </a>
+
+        <a class="social social--medium" href="https://medium.com/@v.tech" target="_blank" rel="noopener">
+          <div class="social__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
+            </svg>
+          </div>
+          <div class="social__body">
+            <div class="social__name">Medium</div>
+            <div class="social__handle">@v.tech</div>
+            <div class="social__desc" data-i18n="social.medium">Deep-dive essays on AI agents, multi-LLM orchestration, and SaaS architecture.</div>
+          </div>
+          <div class="social__arrow">→</div>
+        </a>
+
+        <a class="social social--github" href="https://github.com/Retyreg" target="_blank" rel="noopener">
+          <div class="social__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </div>
+          <div class="social__body">
+            <div class="social__name">GitHub</div>
+            <div class="social__handle">@Retyreg</div>
+            <div class="social__desc" data-i18n="social.github">Open source. 12 public repositories. The actual code behind the products.</div>
+          </div>
+          <div class="social__arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="section section--cta" id="contact">
+    <div class="container">
+      <div class="cta">
+        <span class="section__kicker" data-i18n="cta.kicker">Get in touch</span>
+        <h2 class="cta__title" data-i18n="cta.title">Let's talk.</h2>
+        <p class="cta__subtitle" data-i18n="cta.subtitle">If you're hiring for a product role — or building something and need a PM who actually ships — I'd like to hear about it.</p>
+
+        <a href="https://calendly.com/vatyutov/aiproductlead"
+           class="btn btn--primary btn--xl"
+           target="_blank" rel="noopener">
+          ✉️ <span data-i18n="cta.button">Get in touch</span>
+        </a>
+
+        <div class="cta__list">
+          <div class="cta__item"><div class="cta__bullet">→</div><div data-i18n="cta.b1">How I think about AI products and where they're heading</div></div>
+          <div class="cta__item"><div class="cta__bullet">→</div><div data-i18n="cta.b2">A walk through what I've shipped — and what I killed</div></div>
+          <div class="cta__item"><div class="cta__bullet">→</div><div data-i18n="cta.b3">Whether I'm a fit for your team or your founding bet</div></div>
+        </div>
+
+        <p class="cta__hint" data-i18n="cta.hint">Or just send a note about what you're working on. I read everything.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand__mark"><span class="brand__v">V</span><span class="brand__dot"></span></span>
+        <span>© 2026 Dmitry Vatyutov · AI Product Leader</span>
+      </div>
+      <div class="footer__links">
+        <a href="https://www.linkedin.com/in/dmitryvatyutov/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://t.me/+qj2pN0XHUnk3Njhi" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://medium.com/@v.tech" target="_blank" rel="noopener">Medium</a>
+        <a href="https://github.com/Retyreg" target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact" data-i18n="footer.cta">Get in touch</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
