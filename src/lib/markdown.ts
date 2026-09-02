@@ -44,7 +44,9 @@ export async function renderMarkdown(md: string): Promise<string> {
       properties: { className: ["heading-anchor"] },
     })
     .use(rehypePrettyCode, {
-      themes: { light: "github-light", dark: "github-dark" },
+      // Именно `theme`, а не `themes`: второго варианта у плагина нет, и он
+      // молча берёт свою дефолтную тёмную тему — на светлом фоне это нечитаемо.
+      theme: { light: "github-light", dark: "github-dark" },
       keepBackground: false,
     })
     .use(externalLinks)

@@ -8,7 +8,9 @@
   --color-ink: #14161a;
   --color-muted: #5f6672;
   --color-hairline: #e6e4df;
-  --color-accent: #0d7eff;
+  /* Прежний бренд-синий #0d7eff давал на этом фоне контраст 3.79 при норме
+     4.5 — ссылки в тексте статьи не проходили AA. Затемнён до 5.53. */
+  --color-accent: #0b62d6;
   --color-code-bg: #f5f4f1;
 
   --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
@@ -166,20 +168,18 @@ a {
   line-height: 1.6;
 }
 
-/* rehype-pretty-code рендерит обе темы сразу и помечает их data-атрибутами;
-   переключение делает CSS, поэтому на клиент не уезжает ни строчки JS. */
-html:not(.dark) .prose pre code span[data-theme="dark"],
-.prose code[data-theme="dark"] {
-  display: none;
+/* Подсветка кода в двух темах. shiki не проставляет color вовсе — он кладёт оба
+   цвета в переменные --shiki-light и --shiki-dark, а выбрать нужный обязан CSS.
+   Поэтому правил здесь два, и светлое не менее обязательно, чем тёмное: без
+   него код останется вообще без цвета. Зато на клиент не уезжает ни строчки JS. */
+.prose pre,
+.prose pre span {
+  color: var(--shiki-light);
 }
 
 @media (prefers-color-scheme: dark) {
-  .prose pre code span[data-theme="light"],
-  .prose code[data-theme="light"] {
-    display: none;
-  }
-  .prose pre code span[data-theme="dark"],
-  .prose code[data-theme="dark"] {
-    display: revert;
+  .prose pre,
+  .prose pre span {
+    color: var(--shiki-dark);
   }
 }
