@@ -152,10 +152,16 @@ Cloudflare добавляет второй слой кэша, из-за кото
 ## Проверка после деплоя
 
 ```bash
-curl -sI https://vatyutov.com | grep -i "server\|cf-cache-status"   # ждём Vercel, не cf-cache-status
-curl -sI https://www.vatyutov.com | head -1                          # ждём 308
-npm run verify                                                       # сборка + проверка бандла
+# Ждём "server: Vercel" и "x-vercel-cache"; строки cf-cache-status быть не должно —
+# она означала бы, что записи проксируются Cloudflare и появился второй слой кэша.
+curl -sI https://vatyutov.com/ru | grep -iE "^server|x-vercel-cache|cf-cache-status"
+
+curl -sI https://www.vatyutov.com | grep -iE "^HTTP|^location"   # ждём 308 на апекс
+npm run verify                                                   # сборка + проверка бандла
 ```
+
+Замеры на живом домене (Lighthouse, мобильный профиль): статья — Performance 97,
+SEO 100, Accessibility 100, Best Practices 100; лента — Performance 99, остальные 100.
 
 ## Что здесь НЕ живёт
 
