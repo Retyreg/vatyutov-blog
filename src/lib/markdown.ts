@@ -46,7 +46,10 @@ export async function renderMarkdown(md: string): Promise<string> {
     .use(rehypePrettyCode, {
       // Именно `theme`, а не `themes`: второго варианта у плагина нет, и он
       // молча берёт свою дефолтную тёмную тему — на светлом фоне это нечитаемо.
-      theme: { light: "github-light", dark: "github-dark" },
+      // high-contrast-варианты, а не обычные github-light/dark: у обычной
+      // светлой темы ключевые слова (#D73A49) дают на фоне блока кода 4.16
+      // при норме AA 4.5 — Lighthouse справедливо это ловит.
+      theme: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" },
       keepBackground: false,
     })
     .use(externalLinks)
