@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   // выбирает корнем его каталог. Пришпиливаем корень к репозиторию.
   turbopack: { root: path.resolve(__dirname) },
 
+  // Загрузка обложки в админке идёт через server action. Дефолтный лимит тела
+  // 1 МБ мал для фотографии с телефона; сама проверка «не больше 10 МБ» — в
+  // uploadCover, здесь только запас на multipart-обвязку.
+  experimental: { serverActions: { bodySizeLimit: "12mb" } },
+
   // Заголовки безопасности: на прежней версии сайта они стояли в nginx,
   // а на Vercel nginx-а нет.
   async headers() {

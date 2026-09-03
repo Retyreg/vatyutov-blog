@@ -18,6 +18,8 @@ const FORBIDDEN_NAMES = [
   "SUPABASE_SERVICE_ROLE_KEY",
   "SUPABASE_SERVICE_KEY",
   "REVALIDATE_SECRET",
+  "GITHUB_CLIENT_SECRET",
+  "ADMIN_SESSION_SECRET",
 ];
 
 /** Значения из окружения — на случай, если секрет заинлайнили без имени. */

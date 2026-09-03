@@ -133,7 +133,12 @@ on conflict do nothing;
 - `0001_blog_schema.sql` — схема `blog`: `posts`, `tags`, `post_tags`, индексы,
   триггер `updated_at`, гранты, RLS. **Применена.**
 - `0002_publisher_blog_channel.sql` — две nullable-колонки в `public` для
-  этапа 2 (канал `blog` внутри Publisher). Пока не применена.
+  этапа 2 (канал `blog` внутри Publisher). **Применена** (колонка
+  `posts.blog_meta` на месте).
+- `0003_blog_source_post_id_plain_unique.sql` — обычный уникальный индекс
+  на `posts.source_post_id`. **Применена.**
+- `0004_blog_covers_bucket.sql` — публичный бакет Storage `blog-covers` для
+  обложек из админки (10 МБ, только изображения). **Применена.**
 
 RLS: `anon` видит только `status='published' and published_at <= now()`.
 Запись — исключительно `service_role`.
@@ -166,7 +171,47 @@ npm run verify                                                   # сборка 
 Замеры на живом домене (Lighthouse, мобильный профиль): статья — Performance 97,
 SEO 100, Accessibility 100, Best Practices 100; лента — Performance 99, остальные 100.
 
+## Админка `/admin`
+
+Панель публикации внутри этого же проекта: `src/app/admin`, server actions в
+`src/app/admin/actions.ts`, форма в `src/components/admin/PostForm.tsx`.
+Отдельного сервиса нет: пишет в ту же схему `blog` сервисным ключом, после
+сохранения сама сбрасывает кэш через `revalidateBlog()` — ту же процедуру,
+что и `/api/revalidate`.
+
+- **Вход** — GitHub OAuth, пропускается один логин из `ADMIN_GITHUB_LOGIN`.
+  Сессия — подписанная HMAC cookie на 30 дней, серверного хранилища сессий
+  нет; сменить `ADMIN_SESSION_SECRET` = разлогинить всех.
+- **RU и EN** — две версии одной статьи в одной форме (общий
+  `translation_group`), любую можно оставить пустой. Slug у каждой свой;
+  пустой берётся из другой версии.
+- **Текст** — сырой markdown в textarea, ничего не преобразуется; кнопка
+  «Предпросмотр» гоняет его через тот же `renderMarkdown`, что и сайт.
+- **Обложка** — файл уходит в публичный бакет Storage `blog-covers`
+  (миграция `0004`), в `cover_url` ложится публичный URL. Можно вставить и
+  готовый URL руками.
+- **Черновики и отложенная публикация** — статус `draft` и `published_at` в
+  будущем: обе возможности уже в схеме, форма их просто выставляет.
+- Страница закрыта от индексации: `noindex` в layout и `Disallow: /admin`
+  в robots.txt; в sitemap её нет, он строится из БД.
+
+Переменные окружения админки (все — только серверные, без `NEXT_PUBLIC_`):
+
+| Переменная | Что это |
+|---|---|
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | OAuth App в GitHub; callback `https://vatyutov.com/api/admin/auth/callback` |
+| `ADMIN_GITHUB_LOGIN` | единственный логин GitHub, которому разрешён вход |
+| `ADMIN_SESSION_SECRET` | подпись cookie сессии, `openssl rand -hex 32` |
+| `SUPABASE_SERVICE_ROLE_KEY` | запись в `blog.*` и загрузка обложек; используется только в `src/lib/admin/db.ts` под `server-only` |
+
+`npm run verify:bundle` дополнительно проверяет, что ни `GITHUB_CLIENT_SECRET`,
+ни `ADMIN_SESSION_SECRET`, ни сервисный ключ не попали в клиентский бандл.
+
+Для локальной разработки GitHub-у нужен второй OAuth App с callback
+`http://localhost:3000/api/admin/auth/callback`: у одного приложения один
+callback URL.
+
 ## Что здесь НЕ живёт
 
-Админка, комментарии, поиск, email-подписка. Старая статическая версия сайта
+Комментарии, поиск, email-подписка. Старая статическая версия сайта
 лежит в `legacy/` — она больше никуда не деплоится.
