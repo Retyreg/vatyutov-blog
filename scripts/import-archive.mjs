@@ -162,6 +162,11 @@ function unemphasize(text) {
     .trim();
 }
 
+/** Убирает всю выделительную разметку: нужно там, где обёртка своя. */
+function stripEmphasis(text) {
+  return text.replace(/(?<!\\)[*_]{1,3}/g, "").replace(/\s{2,}/g, " ").trim();
+}
+
 function inline(node, ctx) {
   if (node.tag === "#text") {
     const raw = decode(node.value).replace(/\s+/g, " ");
@@ -244,12 +249,28 @@ function block(node, ctx, depth = 0) {
       continue;
     }
     switch (child.tag) {
-      case "h1": out.push(`# ${unemphasize(inline(child, ctx))}`); break;
-      case "h2": out.push(`## ${unemphasize(inline(child, ctx))}`); break;
-      case "h3": out.push(`### ${unemphasize(inline(child, ctx))}`); break;
+      case "h1": {
+        const t = unemphasize(inline(child, ctx));
+        if (t) out.push(`# ${t}`);
+        break;
+      }
+      case "h2": {
+        const t = unemphasize(inline(child, ctx));
+        if (t) out.push(`## ${t}`);
+        break;
+      }
+      case "h3": {
+        const t = unemphasize(inline(child, ctx));
+        if (t) out.push(`### ${t}`);
+        break;
+      }
       case "h4":
       case "h5":
-      case "h6": out.push(`#### ${unemphasize(inline(child, ctx))}`); break;
+      case "h6": {
+        const t = unemphasize(inline(child, ctx));
+        if (t) out.push(`#### ${t}`);
+        break;
+      }
       case "hr": out.push("---"); break;
       case "pre": {
         const code = child.children.map((c) => inline(c, { ...ctx, raw: true })).join("");
@@ -280,7 +301,10 @@ function block(node, ctx, depth = 0) {
         break;
       }
       case "figcaption": {
-        const t = inline(child, ctx).trim();
+        // Подпись оборачиваем курсивом сами. Если внутри уже был <em><strong>,
+        // получалось «*Midjourney. ***Текст****» — четыре звёздочки подряд,
+        // которые markdown разбирает как попало.
+        const t = stripEmphasis(inline(child, ctx));
         if (t) out.push(`*${t}*`);
         break;
       }
@@ -319,9 +343,29 @@ function stripWordNoise(html) {
     .replace(/\sclass\s*=\s*"[^"]*"/gi, "");
 }
 
+/**
+ * Две страховки на выходе.
+ *
+ * Четыре звёздочки подряд — это два соседних жирных куска без пробела между
+ * ними (<strong>/</strong><strong>To produce…</strong> в оригинале). Markdown
+ * разбирает такое как попало, поэтому куски склеиваем в один.
+ *
+ * Непарный «**» превращает весь остаток статьи в жирный текст. Такое приходит
+ * из исходников с незакрытым тегом; экранируем последний лишний маркер.
+ */
+function balanceEmphasis(md) {
+  let out = md.replace(/(?<!\\)\*{4}/g, "");
+  const count = (out.match(/(?<!\\)\*\*/g) ?? []).length;
+  if (count % 2) {
+    const last = out.lastIndexOf("**");
+    if (last !== -1) out = `${out.slice(0, last)}\\*\\*${out.slice(last + 2)}`;
+  }
+  return out;
+}
+
 function htmlToMarkdown(html, ctx) {
   const cleaned = stripWordNoise(html);
-  const md = block(parseHtml(cleaned), ctx);
+  const md = balanceEmphasis(block(parseHtml(cleaned), ctx));
   return md
     .replace(/[ \t]+$/gm, (m) => (m === "  " ? m : ""))
     .replace(/\n{3,}/g, "\n\n")
