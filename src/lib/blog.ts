@@ -15,13 +15,17 @@ export type Post = {
   published_at: string;
   reading_time_min: number | null;
   seo: { title?: string; description?: string; og_image?: string } | null;
+  /** Записи переехавших площадок: живут в /archive, вне лент и RSS. */
+  archived: boolean;
+  /** Адрес исходной публикации, если запись перенесена. */
+  source_url: string | null;
 };
 
 export type Tag = { id: string; slug: string; name_ru: string; name_en: string };
 
 /** Поля для лент: без body_md, чтобы не тащить мегабайты markdown в список. */
 const LIST_FIELDS =
-  "id,translation_group,locale,slug,title,excerpt,cover_url,published_at,reading_time_min";
+  "id,translation_group,locale,slug,title,excerpt,cover_url,published_at,reading_time_min,archived,source_url";
 
 export type PostListItem = Omit<Post, "body_md" | "seo">;
 
@@ -35,11 +39,16 @@ function now(): string {
   return new Date().toISOString();
 }
 
+/**
+ * Основная лента и RSS. Архивные записи исключены намеренно: их полторы
+ * сотни, они старше блога на годы и в ленте утопили бы всё остальное.
+ */
 export async function listPosts(locale: Locale, limit = 50): Promise<PostListItem[]> {
   const { data, error } = await blogClient()
     .from("posts")
     .select(LIST_FIELDS)
     .eq("locale", locale)
+    .eq("archived", false)
     .eq("status", "published")
     .lte("published_at", now())
     .order("published_at", { ascending: false })
@@ -104,6 +113,21 @@ export async function getPostTags(postId: string): Promise<Tag[]> {
   });
 }
 
+/** Архив целиком, от новых к старым. Группировку по годам делает страница. */
+export async function listArchive(locale: Locale): Promise<PostListItem[]> {
+  const { data, error } = await blogClient()
+    .from("posts")
+    .select(LIST_FIELDS)
+    .eq("locale", locale)
+    .eq("archived", true)
+    .eq("status", "published")
+    .lte("published_at", now())
+    .order("published_at", { ascending: false });
+
+  if (error) throw new Error(`Не удалось прочитать архив (${locale}): ${error.message}`);
+  return (data ?? []) as PostListItem[];
+}
+
 export async function listPostsByTag(locale: Locale, tagSlug: string): Promise<PostListItem[]> {
   const { data: tag } = await blogClient()
     .from("tags")
@@ -124,6 +148,7 @@ export async function listPostsByTag(locale: Locale, tagSlug: string): Promise<P
     .from("posts")
     .select(LIST_FIELDS)
     .eq("locale", locale)
+    .eq("archived", false)
     .eq("status", "published")
     .lte("published_at", now())
     .in("id", ids)
@@ -151,15 +176,21 @@ export function readingTime(post: { body_md?: string; reading_time_min: number |
 
 /** Все опубликованные статьи обеих локалей — для generateStaticParams и sitemap. */
 export async function listAllPublished(): Promise<
-  { locale: Locale; slug: string; published_at: string; updated_at: string }[]
+  { locale: Locale; slug: string; published_at: string; updated_at: string; archived: boolean }[]
 > {
   const { data, error } = await blogClient()
     .from("posts")
-    .select("locale,slug,published_at,updated_at")
+    .select("locale,slug,published_at,updated_at,archived")
     .eq("status", "published")
     .lte("published_at", now())
     .order("published_at", { ascending: false });
 
   if (error) return [];
-  return (data ?? []) as { locale: Locale; slug: string; published_at: string; updated_at: string }[];
+  return (data ?? []) as {
+    locale: Locale;
+    slug: string;
+    published_at: string;
+    updated_at: string;
+    archived: boolean;
+  }[];
 }

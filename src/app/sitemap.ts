@@ -19,6 +19,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     },
     {
+      url: `${SITE_URL}/${locale}/archive`,
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
+      alternates: {
+        languages: { ru: `${SITE_URL}/ru/archive`, en: `${SITE_URL}/en/archive` },
+      },
+    },
+    {
       url: `${SITE_URL}/${locale}/about`,
       changeFrequency: "yearly" as const,
       priority: 0.5,
@@ -28,11 +36,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]);
 
+  // Архивные страницы поисковику отдаём — они живые и по своим адресам, — но
+  // приоритетом ниже свежих статей, чтобы не перевешивать блог сотней заметок
+  // десятилетней давности.
   const articles = posts.map((post) => ({
     url: `${SITE_URL}/${post.locale}/blog/${post.slug}`,
     lastModified: new Date(post.updated_at ?? post.published_at),
     changeFrequency: "monthly" as const,
-    priority: 0.8,
+    priority: post.archived ? 0.3 : 0.8,
   }));
 
   const tagPages = LOCALES.flatMap((locale) =>

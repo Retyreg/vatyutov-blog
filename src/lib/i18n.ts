@@ -19,6 +19,11 @@ type Dict = {
   siteDescription: string;
   navBlog: string;
   navAbout: string;
+  navArchive: string;
+  archiveTitle: string;
+  archiveLead: string;
+  archiveEmpty: string;
+  archiveSource: string;
   homeTitle: string;
   homeLead: string;
   aboutTitle: string;
@@ -41,6 +46,12 @@ const RU: Dict = {
     "Заметки о том, как в одиночку строить AI-продукты: суждение, evals, дистрибуция и работа руками.",
   navBlog: "Статьи",
   navAbout: "Обо мне",
+  navArchive: "Архив",
+  archiveTitle: "Архив",
+  archiveLead:
+    "Заметки с прежних площадок, перенесённые целиком и без правок. Они старше этого блога и остались здесь как есть — вне ленты и вне RSS.",
+  archiveEmpty: "Архив пуст.",
+  archiveSource: "Первая публикация",
   homeTitle: "Статьи",
   homeLead:
     "Пишу о том, что проверил на своих продуктах: как принимать решения, когда разработка почти ничего не стоит.",
@@ -64,6 +75,12 @@ const EN: Dict = {
     "Notes on building AI products solo: judgment, evals, distribution, and doing the work by hand.",
   navBlog: "Writing",
   navAbout: "About",
+  navArchive: "Archive",
+  archiveTitle: "Archive",
+  archiveLead:
+    "Posts from earlier platforms, moved over whole and unedited. They predate this blog and stay as they were — out of the feed and out of RSS.",
+  archiveEmpty: "The archive is empty.",
+  archiveSource: "Originally published at",
   homeTitle: "Writing",
   homeLead:
     "Notes on what I have actually tested on my own products — how to decide when building costs almost nothing.",

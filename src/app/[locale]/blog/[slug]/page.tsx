@@ -149,9 +149,21 @@ export default async function ArticlePage({
           </p>
         ) : null}
 
+        {post.archived && post.source_url ? (
+          <p className="mt-12 border-t border-hairline pt-6 text-sm text-muted">
+            {strings.archiveSource}:{" "}
+            <a href={post.source_url} target="_blank" rel="noopener noreferrer nofollow">
+              {post.source_url.replace(/^https?:\/\//, "")}
+            </a>
+          </p>
+        ) : null}
+
         <p className="mt-10">
-          <Link href={`/${typed}`} className="muted-link">
-            ← {strings.backHome}
+          <Link
+            href={post.archived ? `/${typed}/archive` : `/${typed}`}
+            className="muted-link"
+          >
+            ← {post.archived ? strings.archiveTitle : strings.backHome}
           </Link>
         </p>
       </main>
