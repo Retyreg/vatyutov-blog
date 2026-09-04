@@ -23,9 +23,17 @@ const COVER_TYPES: Record<string, string> = {
   "image/avif": "avif",
 };
 
+/**
+ * Значение поля формы с нормализацией переводов строк.
+ *
+ * HTML-форма отправляет содержимое textarea с CRLF (это требование спецификации,
+ * а не причуда браузера), и без нормализации в body_md уезжал бы markdown,
+ * отличающийся от вставленного на один байт в каждой строке. Проверено сквозным
+ * тестом: 494 байта на входе превращались в 510 в базе.
+ */
 function text(formData: FormData, name: string): string {
   const value = formData.get(name);
-  return typeof value === "string" ? value : "";
+  return typeof value === "string" ? value.replace(/\r\n/g, "\n") : "";
 }
 
 /**

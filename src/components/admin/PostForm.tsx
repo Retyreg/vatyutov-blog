@@ -364,23 +364,33 @@ export function PostForm({
   );
 }
 
+/**
+ * Обычная кнопка, а не вложенная <form>: форма внутри формы невалидна, и её
+ * submit всплывает во внешний обработчик, который гасит событие своим
+ * preventDefault. Проверено сквозным тестом — удаление в таком виде молча
+ * не срабатывало и вместо него пересохранялась статья.
+ */
 function DeleteButton({ postId, group, locale }: { postId: string; group: string; locale: Locale }) {
-  const [state, action, pending] = useActionState<ActionResult, FormData>(
-    async () => deleteVersion(postId, group),
-    undefined,
-  );
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
   return (
-    <form
-      action={action}
-      onSubmit={(e) => {
-        if (!confirm(`Удалить ${locale.toUpperCase()}-версию безвозвратно?`)) e.preventDefault();
-      }}
-      className="text-sm"
-    >
-      <button type="submit" disabled={pending} className="text-red-600">
-        Удалить {locale.toUpperCase()}-версию
+    <p className="text-sm">
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => {
+          if (!confirm(`Удалить ${locale.toUpperCase()}-версию безвозвратно?`)) return;
+          startTransition(async () => {
+            const result = await deleteVersion(postId, group);
+            if (result?.error) setError(result.error);
+          });
+        }}
+        className="text-red-600 disabled:opacity-60"
+      >
+        {pending ? "Удаляю…" : `Удалить ${locale.toUpperCase()}-версию`}
       </button>
-      {state?.error ? <span className="ml-3 text-red-600">{state.error}</span> : null}
-    </form>
+      {error ? <span className="ml-3 text-red-600">{error}</span> : null}
+    </p>
   );
 }
