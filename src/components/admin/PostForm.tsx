@@ -14,6 +14,74 @@ import { LOCALES, type Locale } from "@/lib/i18n";
 
 const LOCALE_LABEL: Record<Locale, string> = { ru: "Русский", en: "English" };
 
+/** Что умеет отдать браузеру публичный бакет и что понимают соцсети. */
+const COVER_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+
+/**
+ * Потолок, выше которого файл вообще не уходит на сервер.
+ *
+ * Тело server action ограничено 12 МБ на уровне Next, и превышение — не наша
+ * ошибка с понятным текстом, а 413 внутри фреймворка: страница падает целиком
+ * и набранная статья теряется. Проверено фотографией на 23 МБ. Поэтому размер
+ * проверяется здесь, до отправки; серверная проверка остаётся границей
+ * безопасности, но пользователь до неё уже не доходит.
+ */
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Длинная сторона обложки после уменьшения.
+ *
+ * Обложка нигде на сайте не показывается, она идёт только в og:image — картинку
+ * предпросмотра при репосте. Соцсети всё равно ужимают её сами, а часть из них
+ * просто не берёт файлы в несколько мегабайт и показывает ссылку без картинки.
+ * Снимок с телефона на 12 Мп после этого весит несколько сотен килобайт.
+ */
+const MAX_COVER_SIDE = 2000;
+
+/** Файл, который и так невелик, оставляем нетронутым. */
+const SHRINK_ABOVE_BYTES = 1_500_000;
+
+/**
+ * Уменьшает снимок прямо в браузере. Ничего не устанавливаем: canvas умеет это
+ * сам. GIF не трогаем — пережатие убило бы анимацию. Если браузер не умеет
+ * декодировать формат (HEIC вне Safari), возвращаем оригинал, и дальше его
+ * отсеет проверка типа.
+ */
+async function shrinkCover(file: File): Promise<File> {
+  if (file.type === "image/gif") return file;
+
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    return file;
+  }
+
+  const scale = Math.min(1, MAX_COVER_SIDE / Math.max(bitmap.width, bitmap.height));
+  if (scale === 1 && file.size <= SHRINK_ABOVE_BYTES) {
+    bitmap.close();
+    return file;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    bitmap.close();
+    return file;
+  }
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.85),
+  );
+  if (!blob || blob.size >= file.size) return file;
+
+  return new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.jpg`, { type: "image/jpeg" });
+}
+
 const field =
   "mt-1 w-full rounded border border-hairline bg-transparent px-3 py-2 text-base outline-none focus:border-accent";
 const label = "block text-sm font-semibold";
@@ -83,17 +151,43 @@ export function PostForm({
 
   function onCoverChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    // Сбрасываем сразу: иначе повторный выбор того же файла не даст события.
+    event.target.value = "";
     if (!file) return;
     setUploadError(null);
-    const data = new FormData();
-    data.set("file", file);
-    data.set("hint", slugs.ru || slugs.en);
+
+    if (!file.type.startsWith("image/")) {
+      setUploadError("Это не изображение.");
+      return;
+    }
+
     startTransition(async () => {
-      const result = await uploadCover(data);
-      if ("error" in result) setUploadError(result.error);
-      else setCoverUrl(result.url);
+      try {
+        const prepared = await shrinkCover(file);
+
+        if (!COVER_TYPES.includes(prepared.type)) {
+          setUploadError(
+            "Этот формат не поддерживается. Сохрани фотографию как JPEG и попробуй снова.",
+          );
+          return;
+        }
+        if (prepared.size > MAX_UPLOAD_BYTES) {
+          setUploadError(
+            `Файл весит ${(prepared.size / 1048576).toFixed(1)} МБ, а можно до 10 МБ.`,
+          );
+          return;
+        }
+
+        const data = new FormData();
+        data.set("file", prepared);
+        data.set("hint", slugs.ru || slugs.en);
+        const result = await uploadCover(data);
+        if ("error" in result) setUploadError(result.error);
+        else setCoverUrl(result.url);
+      } catch {
+        setUploadError("Не удалось загрузить файл. Попробуй ещё раз.");
+      }
     });
-    event.target.value = "";
   }
 
   return (
@@ -309,6 +403,11 @@ export function PostForm({
             </label>
             {uploadError ? <span className="text-red-600">{uploadError}</span> : null}
           </div>
+          <p className={hint}>
+            Фотографию с телефона можно грузить как есть: она уменьшается прямо в
+            браузере. Обложка не показывается в статье, она идёт картинкой в
+            предпросмотр ссылки при репосте.
+          </p>
           {coverUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={coverUrl} alt="" className="mt-3 max-h-48 rounded border border-hairline" />
