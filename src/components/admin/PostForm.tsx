@@ -114,7 +114,6 @@ export function PostForm({
   const first = posts.ru ?? posts.en;
   const [active, setActive] = useState<Locale>(posts.ru || !posts.en ? "ru" : "en");
   const [status, setStatus] = useState(first?.status ?? "draft");
-  const [coverUrl, setCoverUrl] = useState(first?.cover_url ?? "");
   // Дата заполняется только в браузере: у сервера другой часовой пояс, и
   // серверная разметка не совпала бы с клиентской при гидрации. Поэтому поле
   // неконтролируемое, а смещение пояса добавляется в FormData при отправке —
@@ -134,8 +133,14 @@ export function PostForm({
     ru: posts.ru?.slug ?? "",
     en: posts.en?.slug ?? "",
   });
+  // Обложка у каждой версии своя: на картинке обычно есть текст, и русская
+  // подпись на английской странице выглядела бы ошибкой.
+  const [covers, setCovers] = useState<Record<Locale, string>>({
+    ru: posts.ru?.cover_url ?? "",
+    en: posts.en?.cover_url ?? "",
+  });
   const [preview, setPreview] = useState<Partial<Record<Locale, string>>>({});
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState<Partial<Record<Locale, string>>>({});
   const [pending, startTransition] = useTransition();
 
   function togglePreview(locale: Locale) {
@@ -149,15 +154,16 @@ export function PostForm({
     });
   }
 
-  function onCoverChange(event: React.ChangeEvent<HTMLInputElement>) {
+  function onCoverChange(locale: Locale, event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     // Сбрасываем сразу: иначе повторный выбор того же файла не даст события.
     event.target.value = "";
     if (!file) return;
-    setUploadError(null);
+    const fail = (message: string) => setUploadError((prev) => ({ ...prev, [locale]: message }));
+    setUploadError((prev) => ({ ...prev, [locale]: undefined }));
 
     if (!file.type.startsWith("image/")) {
-      setUploadError("Это не изображение.");
+      fail("Это не изображение.");
       return;
     }
 
@@ -166,26 +172,22 @@ export function PostForm({
         const prepared = await shrinkCover(file);
 
         if (!COVER_TYPES.includes(prepared.type)) {
-          setUploadError(
-            "Этот формат не поддерживается. Сохрани фотографию как JPEG и попробуй снова.",
-          );
+          fail("Этот формат не поддерживается. Сохрани фотографию как JPEG и попробуй снова.");
           return;
         }
         if (prepared.size > MAX_UPLOAD_BYTES) {
-          setUploadError(
-            `Файл весит ${(prepared.size / 1048576).toFixed(1)} МБ, а можно до 10 МБ.`,
-          );
+          fail(`Файл весит ${(prepared.size / 1048576).toFixed(1)} МБ, а можно до 10 МБ.`);
           return;
         }
 
         const data = new FormData();
         data.set("file", prepared);
-        data.set("hint", slugs.ru || slugs.en);
+        data.set("hint", slugs[locale] || slugs.ru || slugs.en);
         const result = await uploadCover(data);
-        if ("error" in result) setUploadError(result.error);
-        else setCoverUrl(result.url);
+        if ("error" in result) fail(result.error);
+        else setCovers((prev) => ({ ...prev, [locale]: result.url }));
       } catch {
-        setUploadError("Не удалось загрузить файл. Попробуй ещё раз.");
+        fail("Не удалось загрузить файл. Попробуй ещё раз.");
       }
     });
   }
@@ -332,6 +334,50 @@ export function PostForm({
               </p>
             </div>
 
+            <div>
+              <label htmlFor={`${locale}_cover_url`} className={label}>
+                Обложка
+              </label>
+              <input
+                id={`${locale}_cover_url`}
+                name={`${locale}_cover_url`}
+                value={covers[locale]}
+                onChange={(e) => setCovers((prev) => ({ ...prev, [locale]: e.target.value }))}
+                placeholder="https://…"
+                className={`${field} font-mono text-sm`}
+                autoCapitalize="off"
+                autoCorrect="off"
+              />
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                <label className="cursor-pointer rounded border border-hairline px-3 py-1.5">
+                  {pending ? "Загружаю…" : "Загрузить файл"}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                    onChange={(e) => onCoverChange(locale, e)}
+                    disabled={pending}
+                    className="sr-only"
+                  />
+                </label>
+                {uploadError[locale] ? (
+                  <span className="text-red-600">{uploadError[locale]}</span>
+                ) : null}
+              </div>
+              <p className={hint}>
+                Своя картинка для этой версии: на обложке обычно есть текст. Фотографию с
+                телефона можно грузить как есть, она уменьшается прямо в браузере. В статье
+                обложка не показывается, она идёт картинкой в предпросмотр ссылки при репосте.
+              </p>
+              {covers[locale] ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={covers[locale]}
+                  alt=""
+                  className="mt-3 max-h-48 rounded border border-hairline"
+                />
+              ) : null}
+            </div>
+
             {post ? (
               <DeleteButton postId={post.id} group={post.translation_group} locale={locale} />
             ) : null}
@@ -374,44 +420,6 @@ export function PostForm({
               Дата в будущем = отложенная публикация: статья появится сама в это время.
             </p>
           </div>
-        </div>
-
-        <div>
-          <label htmlFor="cover_url" className={label}>
-            Обложка
-          </label>
-          <input
-            id="cover_url"
-            name="cover_url"
-            value={coverUrl}
-            onChange={(e) => setCoverUrl(e.target.value)}
-            placeholder="https://…"
-            className={`${field} font-mono text-sm`}
-            autoCapitalize="off"
-            autoCorrect="off"
-          />
-          <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-            <label className="cursor-pointer rounded border border-hairline px-3 py-1.5">
-              {pending ? "Загружаю…" : "Загрузить файл"}
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
-                onChange={onCoverChange}
-                disabled={pending}
-                className="sr-only"
-              />
-            </label>
-            {uploadError ? <span className="text-red-600">{uploadError}</span> : null}
-          </div>
-          <p className={hint}>
-            Фотографию с телефона можно грузить как есть: она уменьшается прямо в
-            браузере. Обложка не показывается в статье, она идёт картинкой в
-            предпросмотр ссылки при репосте.
-          </p>
-          {coverUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={coverUrl} alt="" className="mt-3 max-h-48 rounded border border-hairline" />
-          ) : null}
         </div>
 
         <div>

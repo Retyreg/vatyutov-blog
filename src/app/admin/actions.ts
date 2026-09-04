@@ -64,6 +64,7 @@ type LocaleInput = {
   title: string;
   excerpt: string;
   body: string;
+  cover: string;
 };
 
 function readLocale(formData: FormData, locale: Locale): LocaleInput | null {
@@ -71,11 +72,13 @@ function readLocale(formData: FormData, locale: Locale): LocaleInput | null {
   const body = text(formData, `${locale}_body`);
   const excerpt = text(formData, `${locale}_excerpt`).trim();
   const slug = text(formData, `${locale}_slug`);
+  const cover = text(formData, `${locale}_cover_url`).trim();
   const id = text(formData, `${locale}_id`);
   // Версия «есть», если в ней хоть что-то написано. Пустая вкладка — не ошибка,
   // а «перевода пока нет».
+  // Одна обложка без текста — это не «версия есть», а забытое поле.
   if (!title && !body.trim() && !excerpt) return null;
-  return { id: UUID.test(id) ? id : null, slug, title, excerpt, body };
+  return { id: UUID.test(id) ? id : null, slug, title, excerpt, body, cover };
 }
 
 /**
@@ -142,9 +145,11 @@ export async function savePost(_prev: ActionResult, formData: FormData): Promise
   // Схема требует published_at при status='published' (CHECK-ограничение).
   if (status === "published" && !publishedAt) publishedAt = new Date().toISOString();
 
-  const coverUrl = text(formData, "cover_url").trim() || null;
-  if (coverUrl && !/^https?:\/\//.test(coverUrl)) {
-    return { error: "Обложка должна быть абсолютным URL (https://…)." };
+  for (const locale of present) {
+    const cover = inputs[locale]!.cover;
+    if (cover && !/^https?:\/\//.test(cover)) {
+      return { error: `${locale.toUpperCase()}: обложка должна быть абсолютным URL (https://…).` };
+    }
   }
 
   const db = adminClient();
@@ -165,7 +170,7 @@ export async function savePost(_prev: ActionResult, formData: FormData): Promise
       title: input.title,
       excerpt: input.excerpt,
       body_md: input.body,
-      cover_url: coverUrl,
+      cover_url: input.cover || null,
       status,
       published_at: publishedAt,
       reading_time_min: readingTime(input.body),
