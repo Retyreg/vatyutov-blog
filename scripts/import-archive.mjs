@@ -313,9 +313,24 @@ function htmlToMarkdown(html, ctx) {
 
 // ------------------------------------------------------------------ картинки
 
-const uploaded = new Map();
+/**
+ * Соответствие «исходный адрес картинки → адрес в Storage» переживает
+ * перезапуск: перезаливка 265 картинок занимает минуты, и повторять её из-за
+ * упавшей записи в базу незачем.
+ */
+const MAP_FILE = () => join(CACHE, `${SOURCE}-images.json`);
+const uploaded = new Map(
+  existsSync(join(CACHE, `${SOURCE}-images.json`))
+    ? Object.entries(JSON.parse(readFileSync(join(CACHE, `${SOURCE}-images.json`), "utf8")))
+    : [],
+);
 const imageStats = { ok: 0, failed: 0, skipped: 0, reused: 0 };
 const failedImages = [];
+
+function saveImageMap() {
+  mkdirSync(CACHE, { recursive: true });
+  writeFileSync(MAP_FILE(), JSON.stringify(Object.fromEntries(uploaded), null, 1));
+}
 
 async function rehostImage(url) {
   if (!/^https?:\/\//i.test(url)) return url;
@@ -353,6 +368,7 @@ async function rehostImage(url) {
 
     const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${name}`;
     uploaded.set(url, publicUrl);
+    saveImageMap();
     imageStats.ok += 1;
     return publicUrl;
   } catch (error) {
@@ -406,7 +422,10 @@ async function loadTeletype() {
     for (const chunk of chunks) {
       items.push({
         title: decode(xmlTag(chunk, "title")).trim(),
-        url: xmlTag(chunk, "link").trim(),
+        // Лента дописывает к ссылкам utm-метки, а сущности в них не разобраны.
+        // В source_url должен лежать чистый канонический адрес: он показывается
+        // читателю и служит ключом идемпотентности.
+        url: cleanUrl(xmlTag(chunk, "link").trim()),
         date: new Date(xmlTag(chunk, "pubDate").trim()).toISOString(),
         html: xmlTag(chunk, "content:encoded") || xmlTag(chunk, "description"),
         locale: "ru",
@@ -435,7 +454,7 @@ async function loadBlogger() {
       const link = (entry.link ?? []).find((l) => l.rel === "alternate")?.href ?? "";
       items.push({
         title: (entry.title?.$t ?? "").trim(),
-        url: link,
+        url: cleanUrl(link),
         date: new Date(entry.published.$t).toISOString(),
         html,
         locale: detectLocale(html + " " + (entry.title?.$t ?? "")),
@@ -444,6 +463,13 @@ async function loadBlogger() {
     }
   }
   return dedupe(items);
+}
+
+/** Канонический адрес: без параметров запроса и без HTML-сущностей. */
+function cleanUrl(raw) {
+  const decoded = decode(raw);
+  const cut = decoded.split("?")[0].split("#")[0];
+  return cut.replace(/\/+$/, "");
 }
 
 function dedupe(items) {
