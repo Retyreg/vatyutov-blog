@@ -43,7 +43,7 @@ function now(): string {
  * Основная лента и RSS. Архивные записи исключены намеренно: их полторы
  * сотни, они старше блога на годы и в ленте утопили бы всё остальное.
  */
-export async function listPosts(locale: Locale, limit = 50): Promise<PostListItem[]> {
+export async function listPosts(locale: Locale, limit = 500): Promise<PostListItem[]> {
   const { data, error } = await blogClient()
     .from("posts")
     .select(LIST_FIELDS)

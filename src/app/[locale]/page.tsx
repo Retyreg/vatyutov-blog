@@ -52,6 +52,8 @@ export default async function HomePage({
   if (!isLocale(locale)) notFound();
   const typed = locale as Locale;
   const strings = t(typed);
+  // Лента показывает всё: после переезда с Teletype записей больше сотни, и
+  // страница с постраничной навигацией здесь была бы сложнее самой ленты.
   const posts = await listPosts(typed);
 
   return (

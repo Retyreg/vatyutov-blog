@@ -50,3 +50,4 @@ next-env.d.ts
 
 # .env.example — шаблон без значений, его коммитим.
 !.env.example
+.import-cache/
