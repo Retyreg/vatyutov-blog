@@ -9,10 +9,14 @@ import {
   sessionCookieOptions,
 } from "@/lib/admin/session";
 
-function fail(request: NextRequest, reason: string) {
+function fail(request: NextRequest, reason: string, login?: string) {
   const url = request.nextUrl.clone();
   url.pathname = "/admin/login";
-  url.search = `?error=${reason}`;
+  // Логин показываем на странице входа, чтобы было видно, каким аккаунтом
+  // пришёл посетитель. Оставляем только те символы, что бывают в логинах
+  // GitHub, — в разметку не должно попасть ничего постороннего.
+  const safeLogin = login?.replace(/[^A-Za-z0-9-]/g, "").slice(0, 39);
+  url.search = safeLogin ? `?error=${reason}&login=${safeLogin}` : `?error=${reason}`;
   const response = NextResponse.redirect(url);
   response.cookies.delete({ name: OAUTH_STATE_COOKIE, path: OAUTH_STATE_PATH });
   return response;
@@ -54,9 +58,17 @@ export async function GET(request: NextRequest) {
   const user = (await userResponse.json().catch(() => ({}))) as { login?: string };
   if (!userResponse.ok || !user.login) return fail(request, "github");
 
-  // Единственный пользователь. Все остальные — 403, даже с валидным GitHub.
-  if (user.login.toLowerCase() !== adminEnv("ADMIN_GITHUB_LOGIN").toLowerCase()) {
-    return fail(request, "forbidden");
+  // Единственный пользователь. Все остальные — отказ, даже с валидным GitHub.
+  // trim обязателен: значение переменной легко сохранить с лишним пробелом или
+  // переводом строки, и тогда владелец не может войти в собственную панель.
+  const allowed = adminEnv("ADMIN_GITHUB_LOGIN").trim();
+  if (user.login.trim().toLowerCase() !== allowed.toLowerCase()) {
+    // В логи Vercel, чтобы расхождение было видно без гадания. Логин GitHub —
+    // публичное имя, не секрет.
+    console.warn(
+      `[admin] отказ во входе: GitHub вернул "${user.login}", разрешён "${allowed}"`,
+    );
+    return fail(request, "forbidden", user.login);
   }
 
   const url = request.nextUrl.clone();

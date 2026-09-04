@@ -53,8 +53,8 @@ export function decodeSession(
     if (session.exp <= Math.floor(Date.now() / 1000)) return null;
     // Секрет один на всех, но логин всё равно сверяем: смена ADMIN_GITHUB_LOGIN
     // должна выкидывать прежнего владельца, а не ждать истечения cookie.
-    const allowed = process.env.ADMIN_GITHUB_LOGIN;
-    if (!allowed || session.login.toLowerCase() !== allowed.toLowerCase()) return null;
+    const allowed = process.env.ADMIN_GITHUB_LOGIN?.trim();
+    if (!allowed || session.login.trim().toLowerCase() !== allowed.toLowerCase()) return null;
     return session;
   } catch {
     return null;
