@@ -36,6 +36,14 @@ const BUCKET = "blog-covers";
 const MEDIA_PREFIX = "imported";
 /** Записи короче этого не переносим: на сайте они выглядят как сбой переноса. */
 const MIN_WORDS = 100;
+
+/**
+ * Адреса, которые не переносим: публикация вышла дважды, и её текст уже
+ * приехал под другим адресом. Список живёт здесь, а не в разовой правке базы,
+ * иначе следующий прогон переноса возвращает дубль обратно — так и случилось.
+ * Редирект со второго адреса задан в scripts/generate-redirects.mjs.
+ */
+const DUPLICATE_SOURCES = new Set(["https://vatyutov.ru/-IXRH02Ic7s"]);
 const IMAGE_TYPES = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -640,6 +648,8 @@ for (const item of items) {
   const words = plainText(stripWordNoise(item.html).replace(/<[^>]+>/g, " ")).split(/\s+/).filter(Boolean).length;
   if (!item.title || !item.url) {
     skipped.push({ ...item, why: "нет заголовка или адреса" });
+  } else if (DUPLICATE_SOURCES.has(item.url)) {
+    skipped.push({ ...item, why: "дубль другой публикации" });
   } else if (item.archived && words < MIN_WORDS) {
     skipped.push({ ...item, why: `${words} слов` });
   } else {
