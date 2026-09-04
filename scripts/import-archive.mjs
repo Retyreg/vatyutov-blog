@@ -218,6 +218,23 @@ function inline(node, ctx) {
   }
 }
 
+/**
+ * Есть ли внутри блочные потомки.
+ *
+ * Абзац с жирным словом — это ОДИН абзац, а не три блока «текст», «жирное»,
+ * «текст». Без этой проверки такой абзац рассыпался на куски: проверено на
+ * перенесённых записях, где «Если вы не слышали об "Scrum", то…» превращалось
+ * в три отдельных абзаца с болтающимися кавычками.
+ */
+function hasBlockChildren(node) {
+  return node.children.some((c) => c.tag !== "#text" && BLOCK.has(c.tag));
+}
+
+/** Контейнер целиком строчный — собираем одним абзацем, иначе разбираем вглубь. */
+function container(node, ctx, depth) {
+  return hasBlockChildren(node) ? block(node, ctx, depth) : inline(node, ctx).trim();
+}
+
 function block(node, ctx, depth = 0) {
   const out = [];
   for (const child of node.children) {
@@ -240,7 +257,7 @@ function block(node, ctx, depth = 0) {
         break;
       }
       case "blockquote": {
-        const inner = block(child, ctx, depth).trim();
+        const inner = container(child, ctx, depth).trim();
         if (inner) out.push(inner.split("\n").map((l) => (l ? `> ${l}` : ">")).join("\n"));
         break;
       }
@@ -249,7 +266,7 @@ function block(node, ctx, depth = 0) {
         const ordered = child.tag === "ol";
         const items = child.children.filter((c) => c.tag === "li");
         const lines = items.map((li, i) => {
-          const body = block(li, ctx, depth + 1).trim() || inline(li, ctx).trim();
+          const body = container(li, ctx, depth + 1).trim();
           const marker = ordered ? `${i + 1}. ` : "- ";
           const pad = " ".repeat(marker.length);
           return marker + body.split("\n").join(`\n${pad}`);
@@ -258,7 +275,7 @@ function block(node, ctx, depth = 0) {
         break;
       }
       case "figure": {
-        const inner = block(child, ctx, depth).trim();
+        const inner = container(child, ctx, depth).trim();
         if (inner) out.push(inner);
         break;
       }
@@ -276,7 +293,7 @@ function block(node, ctx, depth = 0) {
       }
       default: {
         if (BLOCK.has(child.tag)) {
-          const inner = block(child, ctx, depth).trim();
+          const inner = container(child, ctx, depth).trim();
           if (inner) out.push(inner);
         } else {
           const t = inline(child, ctx).trim();
