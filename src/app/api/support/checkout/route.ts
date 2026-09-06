@@ -7,6 +7,7 @@ import {
 } from "@/lib/support/config";
 import { createPendingPayment, attachProviderPayment, upsertSupporter } from "@/lib/support/db";
 import { isProviderId, provider } from "@/lib/support/providers";
+import { isProviderReady } from "@/lib/support/readiness";
 import type { SupportKind } from "@/lib/support/types";
 
 /**
@@ -82,6 +83,10 @@ export async function POST(request: Request) {
 
   const providerId = field(form, "provider");
   if (!isProviderId(providerId)) return back(origin, locale, "provider");
+  // Форму без залитых ключей страница и не покажет, но маршрут — не страница:
+  // POST сюда можно отправить напрямую. Проверяем сами, иначе запрос дойдёт до
+  // supportEnv и упадёт исключением там, где хватает понятной ошибки формы.
+  if (!isProviderReady(providerId)) return back(origin, locale, "provider");
 
   const recurring = field(form, "recurring") === "monthly";
   const currency = PROVIDER_CURRENCY[providerId];

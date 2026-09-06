@@ -9,6 +9,7 @@ import { SupportForm } from "@/components/SupportForm";
 import { isLocale, LOCALES, otherLocale, t, type Locale } from "@/lib/i18n";
 import { AUTHOR, SITE_URL } from "@/lib/site";
 import { getSupportStats, listPublicSupporters } from "@/lib/support/db";
+import { supportReadiness } from "@/lib/support/readiness";
 
 /**
  * Страница поддержки: форма, счётчик и стена благодарности.
@@ -22,6 +23,10 @@ import { getSupportStats, listPublicSupporters } from "@/lib/support/db";
  * завёрнут в Suspense. Граница вокруг всей формы выключила бы её пререндер:
  * useSearchParams отменяет статическую отрисовку всего поддерева до ближайшего
  * Suspense, и в HTML вместо формы уехала бы пустая заглушка.
+ *
+ * Формы может не быть совсем: пока ключи платёжных систем не залиты, она
+ * нерабочая, и вместо неё стоит честная строчка «настраивается» со ссылкой на
+ * почту. Условие — в lib/support/readiness.ts.
  */
 export const revalidate = 3600;
 
@@ -69,6 +74,7 @@ export default async function SupportPage({
   const typed = locale as Locale;
   const strings = t(typed).support;
 
+  const { providers } = supportReadiness();
   const [stats, supporters] = await Promise.all([getSupportStats(), listPublicSupporters()]);
 
   return (
@@ -82,11 +88,25 @@ export default async function SupportPage({
 
         <p className="mt-6 text-muted">{strings.lead}</p>
 
-        <Suspense fallback={null}>
-          <SupportError locale={typed} />
-        </Suspense>
+        {providers.length > 0 ? (
+          <>
+            <Suspense fallback={null}>
+              <SupportError locale={typed} />
+            </Suspense>
 
-        <SupportForm locale={typed} />
+            <SupportForm locale={typed} providers={providers} />
+          </>
+        ) : (
+          <div className="mt-10 rounded border border-hairline px-5 py-4">
+            <p className="font-medium">{strings.soonTitle}</p>
+            <p className="mt-2 text-sm text-muted">{strings.soonBody}</p>
+            <p className="mt-4 text-sm">
+              <a href={`mailto:${AUTHOR.email}`} className="font-semibold">
+                {AUTHOR.email}
+              </a>
+            </p>
+          </div>
+        )}
 
         <p className="mt-8 text-sm">
           <Link href={`/${typed}/offer`} className="muted-link">

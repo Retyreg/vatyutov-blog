@@ -27,6 +27,11 @@ import type { SupportProviderId } from "@/lib/support/types";
  * Хуков, зависящих от запроса, здесь нет намеренно: с useSearchParams форма не
  * попала бы в статический HTML и появлялась бы только после гидратации.
  * Сообщение об ошибке живёт отдельно, в SupportError.
+ *
+ * providers — контуры, у которых залиты ключи (см. lib/support/readiness.ts).
+ * Их может быть один: бординг ЮKassa и офферы lava.top появляются в разное
+ * время, и показывать переключатель на контур, который вернёт ошибку, хуже,
+ * чем не показывать его вовсе.
  */
 
 const field =
@@ -36,15 +41,27 @@ const hint = "mt-1 text-xs text-muted";
 
 type Mode = "once" | "monthly";
 
-export function SupportForm({ locale }: { locale: Locale }) {
+export function SupportForm({
+  locale,
+  providers,
+}: {
+  locale: Locale;
+  providers: SupportProviderId[];
+}) {
   const strings = t(locale).support;
 
-  const [providerId, setProviderId] = useState<SupportProviderId>(DEFAULT_PROVIDER[locale]);
+  // Дефолт по локали — но только если этот контур вообще доступен.
+  const preferred = DEFAULT_PROVIDER[locale];
+  const initial = providers.includes(preferred) ? preferred : providers[0];
+
+  const [providerId, setProviderId] = useState<SupportProviderId>(initial);
   const [mode, setMode] = useState<Mode>("once");
 
   const currency = PROVIDER_CURRENCY[providerId];
   const presets = PRESETS[currency];
-  const [amount, setAmount] = useState<string>(String(presets[1]));
+  const [amount, setAmount] = useState<string>(String(PRESETS[PROVIDER_CURRENCY[initial]][1]));
+
+  const canSwitch = providers.length > 1;
 
   /** Смена контура меняет валюту — прежняя сумма в ней уже ничего не значит. */
   function switchProvider() {
@@ -172,14 +189,17 @@ export function SupportForm({ locale }: { locale: Locale }) {
       {/*
         Переключатель контура, а не автоопределение по гео-IP: человек сам
         знает, какая у него карта, а IP регулярно врёт на VPN и в поездках.
+        Пока контур один — переключать не на что.
       */}
-      <button
-        type="button"
-        onClick={switchProvider}
-        className="muted-link cursor-pointer text-sm underline"
-      >
-        {providerId === "yookassa" ? strings.switchToIntl : strings.switchToRu}
-      </button>
+      {canSwitch ? (
+        <button
+          type="button"
+          onClick={switchProvider}
+          className="muted-link cursor-pointer text-sm underline"
+        >
+          {providerId === "yookassa" ? strings.switchToIntl : strings.switchToRu}
+        </button>
+      ) : null}
     </form>
   );
 }

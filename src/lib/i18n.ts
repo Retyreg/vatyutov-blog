@@ -41,6 +41,8 @@ type SupportDict = {
   switchToRu: string;
   submit: string;
   submitMonthly: string;
+  soonTitle: string;
+  soonBody: string;
   offerLink: string;
   statSupporters: string;
   statMonthly: string;
@@ -158,6 +160,9 @@ const RU: Dict = {
     switchToRu: "У меня российская карта",
     submit: "Поддержать",
     submitMonthly: "Подписаться",
+    soonTitle: "Приём платежей ещё настраивается",
+    soonBody:
+      "Форма появится здесь на днях. Если хочется поддержать прямо сейчас — напишите мне, договоримся напрямую.",
     offerLink: "Оферта и реквизиты",
     statSupporters: "поддержали",
     statMonthly: "ежемесячно",
@@ -257,6 +262,9 @@ const EN: Dict = {
     switchToRu: "I have a Russian card",
     submit: "Support",
     submitMonthly: "Subscribe",
+    soonTitle: "Payments are still being set up",
+    soonBody:
+      "The form will appear here shortly. If you want to support the blog right now, write to me and we will sort it out directly.",
     offerLink: "Offer and details",
     statSupporters: "supporters",
     statMonthly: "monthly",
