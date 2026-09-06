@@ -14,6 +14,67 @@ export function otherLocale(locale: Locale): Locale {
   return locale === "ru" ? "en" : "ru";
 }
 
+/**
+ * Строки страниц поддержки. Отдельным вложенным объектом, а не тридцатью
+ * плоскими ключами: они все про один экран и правятся вместе.
+ *
+ * Функций здесь нет намеренно — этот словарь читает и клиентский компонент
+ * формы, и лишние замыкания в бандле ни к чему.
+ */
+type SupportDict = {
+  nav: string;
+  title: string;
+  lead: string;
+  once: string;
+  monthly: string;
+  monthlyPrice: string;
+  amount: string;
+  amountHint: string;
+  email: string;
+  emailHint: string;
+  name: string;
+  nameHint: string;
+  showName: string;
+  cardHintRu: string;
+  cardHintIntl: string;
+  switchToIntl: string;
+  switchToRu: string;
+  submit: string;
+  submitMonthly: string;
+  offerLink: string;
+  statSupporters: string;
+  statMonthly: string;
+  wallTitle: string;
+  wallEmpty: string;
+  lostLink: string;
+  errors: Record<string, string>;
+  thanksTitle: string;
+  thanksLead: string;
+  thanksPending: string;
+  thanksFailed: string;
+  thanksManage: string;
+  thanksManageHint: string;
+  thanksManageSoon: string;
+  canceledTitle: string;
+  canceledLead: string;
+  tryAgain: string;
+  manageTitle: string;
+  manageAmount: string;
+  manageStatus: string;
+  perMonth: string;
+  manageNext: string;
+  manageStatusActive: string;
+  manageStatusPastDue: string;
+  manageStatusCanceled: string;
+  manageCancel: string;
+  manageDone: string;
+  manageBadToken: string;
+  manageFailed: string;
+  ctaTitle: string;
+  ctaText: string;
+  ctaButton: string;
+};
+
 type Dict = {
   siteTitle: string;
   siteDescription: string;
@@ -41,6 +102,7 @@ type Dict = {
   writeMe: string;
   bookCall: string;
   rss: string;
+  support: SupportDict;
 };
 
 const RU: Dict = {
@@ -74,6 +136,72 @@ const RU: Dict = {
   writeMe: "Написать",
   bookCall: "Созвониться",
   rss: "RSS",
+  support: {
+    nav: "Поддержать",
+    title: "Поддержать блог",
+    lead:
+      "Здесь нет рекламы, партнёрских ссылок и платных статей — и не будет: всё, что я пишу, открыто всем и всегда. Блог держится на времени, которое я на него трачу. Если он вам что-то дал, это можно вернуть деньгами.",
+    once: "Разово",
+    monthly: "Ежемесячно",
+    monthlyPrice: "в месяц, отменить можно в любой момент",
+    amount: "Сумма",
+    amountHint: "Можно вписать свою — от",
+    email: "Почта",
+    emailHint:
+      "Нужна платёжной системе для чека и на случай возврата. В открытом виде не хранится и никуда не публикуется, писем от меня не будет.",
+    name: "Как вас подписать",
+    nameHint: "Необязательно. Пустое поле — поддержка останется анонимной.",
+    showName: "Показывать это имя в списке ниже",
+    cardHintRu: "Российские карты, СБП, SberPay и T-Pay",
+    cardHintIntl: "Иностранные карты и PayPal",
+    switchToIntl: "У меня иностранная карта",
+    switchToRu: "У меня российская карта",
+    submit: "Поддержать",
+    submitMonthly: "Подписаться",
+    offerLink: "Оферта и реквизиты",
+    statSupporters: "поддержали",
+    statMonthly: "ежемесячно",
+    wallTitle: "Спасибо",
+    wallEmpty: "Пока здесь пусто — вы можете быть первым.",
+    lostLink: "Потеряли ссылку управления подпиской — напишите мне",
+    errors: {
+      amount: "Сумма не подходит: минимум 100 ₽ или $2.",
+      email: "Проверьте адрес почты.",
+      provider: "Не понял, какой способ оплаты выбран. Попробуйте ещё раз.",
+      provider_failed: "Платёжная система не ответила. Попробуйте через минуту.",
+      rate: "Слишком много попыток подряд. Подождите минуту.",
+    },
+    thanksTitle: "Спасибо",
+    thanksLead:
+      "Платёж прошёл. Это правда важно — и это единственное, что здесь на что-то влияет.",
+    thanksPending:
+      "Платёж принят и ещё обрабатывается платёжной системой. Обновите страницу через минуту.",
+    thanksFailed: "Платёж не прошёл. Деньги остались у вас.",
+    thanksManage: "Управление подпиской",
+    thanksManageHint:
+      "Сохраните эту ссылку: по ней можно посмотреть статус и отменить подписку. Личного кабинета здесь нет, второй раз я её не пришлю.",
+    thanksManageSoon:
+      "Ссылка на управление подпиской появится здесь через минуту — обновите страницу.",
+    canceledTitle: "Платёж не состоялся",
+    canceledLead: "Ничего не списано. Если это вышло случайно — можно попробовать снова.",
+    tryAgain: "Вернуться к поддержке",
+    manageTitle: "Ваша подписка",
+    manageAmount: "Сумма",
+    manageStatus: "Статус",
+    perMonth: "в месяц",
+    manageNext: "Следующее списание",
+    manageStatusActive: "активна",
+    manageStatusPastDue: "последнее списание не прошло",
+    manageStatusCanceled: "отменена",
+    manageCancel: "Отменить подписку",
+    manageDone: "Подписка отменена. Больше списаний не будет.",
+    manageBadToken: "Ссылка неверная или устарела. Напишите мне, и я разберусь.",
+    manageFailed: "Не получилось отменить. Напишите мне, я отменю руками.",
+    ctaTitle: "Если статья пригодилась",
+    ctaText:
+      "Блог живёт без рекламы и платных статей. Поддержать его можно разово или ежемесячно.",
+    ctaButton: "Поддержать блог",
+  },
 };
 
 const EN: Dict = {
@@ -107,6 +235,72 @@ const EN: Dict = {
   writeMe: "Email",
   bookCall: "Book a call",
   rss: "RSS",
+  support: {
+    nav: "Support",
+    title: "Support the blog",
+    lead:
+      "No ads, no affiliate links, no paywalled posts — and there won't be any: everything I write stays open to everyone. What the blog runs on is the time I put into it. If it gave you something, you can give some of it back.",
+    once: "One-off",
+    monthly: "Monthly",
+    monthlyPrice: "a month, cancel any time",
+    amount: "Amount",
+    amountHint: "Any amount from",
+    email: "Email",
+    emailHint:
+      "The payment provider needs it for the receipt and in case of a refund. It is never stored in the clear, never published, and I will not email you.",
+    name: "How to credit you",
+    nameHint: "Optional. Leave it empty and your support stays anonymous.",
+    showName: "Show this name in the list below",
+    cardHintRu: "Russian cards, SBP, SberPay and T-Pay",
+    cardHintIntl: "International cards and PayPal",
+    switchToIntl: "I have a non-Russian card",
+    switchToRu: "I have a Russian card",
+    submit: "Support",
+    submitMonthly: "Subscribe",
+    offerLink: "Offer and details",
+    statSupporters: "supporters",
+    statMonthly: "monthly",
+    wallTitle: "Thank you",
+    wallEmpty: "Nobody here yet — you could be the first.",
+    lostLink: "Lost your subscription link? Write to me",
+    errors: {
+      amount: "That amount does not work: the minimum is $2 (or 100 ₽).",
+      email: "Please check the email address.",
+      provider: "I could not tell which payment method you picked. Try again.",
+      provider_failed: "The payment provider did not answer. Try again in a minute.",
+      rate: "Too many attempts in a row. Give it a minute.",
+    },
+    thanksTitle: "Thank you",
+    thanksLead:
+      "The payment went through. It genuinely matters — and it is the only thing here that moves anything.",
+    thanksPending:
+      "The payment was accepted and is still being processed. Refresh this page in a minute.",
+    thanksFailed: "The payment did not go through. Your money stayed with you.",
+    thanksManage: "Manage subscription",
+    thanksManageHint:
+      "Save this link: it shows the status and cancels the subscription. There is no account area here, and I cannot send it again.",
+    thanksManageSoon:
+      "The subscription management link will appear here in a minute — refresh the page.",
+    canceledTitle: "Payment not completed",
+    canceledLead: "Nothing was charged. If that was an accident, you can try again.",
+    tryAgain: "Back to the support page",
+    manageTitle: "Your subscription",
+    manageAmount: "Amount",
+    manageStatus: "Status",
+    perMonth: "a month",
+    manageNext: "Next charge",
+    manageStatusActive: "active",
+    manageStatusPastDue: "last charge failed",
+    manageStatusCanceled: "cancelled",
+    manageCancel: "Cancel subscription",
+    manageDone: "Cancelled. There will be no further charges.",
+    manageBadToken: "This link is wrong or expired. Write to me and I will sort it out.",
+    manageFailed: "Cancelling failed. Write to me and I will do it by hand.",
+    ctaTitle: "If this was useful",
+    ctaText:
+      "This blog runs without ads or paywalls. You can support it once or every month.",
+    ctaButton: "Support the blog",
+  },
 };
 
 export const DICT: Record<Locale, Dict> = { ru: RU, en: EN };

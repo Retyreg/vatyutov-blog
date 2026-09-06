@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { SiteHeader } from "@/components/SiteHeader";
+import { SupportCta } from "@/components/SupportCta";
 import {
   getPost,
   getPostTags,
@@ -157,6 +158,8 @@ export default async function ArticlePage({
             </a>
           </p>
         ) : null}
+
+        <SupportCta locale={typed} />
 
         <p className="mt-10">
           <Link

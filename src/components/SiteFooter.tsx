@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { t, type Locale } from "@/lib/i18n";
 import { AUTHOR, CALENDLY, SOCIALS } from "@/lib/site";
 
@@ -29,6 +31,18 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <a href={`/rss/${locale}.xml`} className="muted-link">
           {strings.rss}
         </a>
+
+        <Link href={`/${locale}/support`} className="muted-link">
+          {strings.support.nav}
+        </Link>
+        {/*
+          Оферта и реквизиты — требование платёжной системы к сайту, а не
+          украшение подвала: страница должна быть доступна не только тому, кто
+          дошёл до формы поддержки.
+        */}
+        <Link href={`/${locale}/offer`} className="muted-link">
+          {strings.offerTitle}
+        </Link>
       </div>
     </footer>
   );

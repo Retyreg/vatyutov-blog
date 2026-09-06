@@ -5,6 +5,7 @@ import {
   findSucceededPaymentByAmount,
   findSupporterByEmail,
   getLiveSubscriptionByRef,
+  getLiveSubscriptionBySupporter,
   getPaymentByProviderId,
   getSubscriptionById,
   insertKnownPayment,
@@ -63,11 +64,27 @@ export async function applyEvent(event: NormalizedEvent): Promise<ApplyResult> {
 
 // ------------------------------------------------------------------ отмена
 
+/**
+ * Ищем подписку двумя способами, и это не перестраховка.
+ *
+ * У нас provider_ref подписки lava.top — идентификатор ПЕРВОГО контракта. А в
+ * примере события subscription.cancelled из её спеки contractId совпадает с
+ * контрактом последнего платежа, а не с первым. То есть поиск по ссылке может
+ * законно ничего не найти — и тогда единственная ниточка к подписке — почта
+ * покупателя, которая в этом событии есть.
+ *
+ * Ошибиться здесь дорого: не закрытая у нас подписка ЮKassa продолжит
+ * списывать деньги по расписанию.
+ */
 async function closeSubscription(event: NormalizedEvent): Promise<boolean> {
   const ref = event.subscriptionRef ?? event.providerPaymentId;
-  if (!ref) return false;
 
-  const subscription = await getLiveSubscriptionByRef(event.provider, ref);
+  const byRef = ref ? await getLiveSubscriptionByRef(event.provider, ref) : null;
+  const supporter = !byRef && event.email ? await findSupporterByEmail(event.email) : null;
+  const subscription =
+    byRef ??
+    (supporter ? await getLiveSubscriptionBySupporter(event.provider, supporter.id) : null);
+
   if (!subscription) return false;
 
   await updateSubscription(subscription.id, {
@@ -98,6 +115,19 @@ async function applyRefund(event: NormalizedEvent): Promise<ApplyResult> {
 
   const supporter = await findSupporterByEmail(event.email);
   if (!supporter) return { ok: false, note: "Возврат по неизвестному адресу почты." };
+
+  // Возврат может нести флаг «подписка тоже отменена», и это единственная
+  // ниточка к ней: ссылки на контракт в таком payload нет вовсе.
+  if (event.cancelsSubscription) {
+    const subscription = await getLiveSubscriptionBySupporter(event.provider, supporter.id);
+    if (subscription) {
+      await updateSubscription(subscription.id, {
+        status: "canceled",
+        canceled_at: new Date().toISOString(),
+        next_charge_at: null,
+      });
+    }
+  }
 
   const payment = await findSucceededPaymentByAmount({
     provider: event.provider,

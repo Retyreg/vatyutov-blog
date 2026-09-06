@@ -34,6 +34,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         languages: { ru: `${SITE_URL}/ru/about`, en: `${SITE_URL}/en/about` },
       },
     },
+    {
+      url: `${SITE_URL}/${locale}/support`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+      alternates: {
+        languages: { ru: `${SITE_URL}/ru/support`, en: `${SITE_URL}/en/support` },
+      },
+    },
+    // Оферта — публичный документ, и платёжная система проверяет, что он
+    // доступен. В карте сайта он с низким приоритетом, но быть обязан:
+    // страницы возврата и управления подпиской, наоборот, закрыты noindex.
+    {
+      url: `${SITE_URL}/${locale}/offer`,
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
+      alternates: {
+        languages: { ru: `${SITE_URL}/ru/offer`, en: `${SITE_URL}/en/offer` },
+      },
+    },
   ]);
 
   // Архивные страницы поисковику отдаём — они живые и по своим адресам, — но

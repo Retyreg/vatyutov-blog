@@ -126,13 +126,23 @@ function fail(what: string, message: string): never {
 
 // ------------------------------------------------------- публичное чтение
 
-/** Числа для страницы поддержки. Сумм здесь нет и не будет — только люди. */
+/**
+ * Числа для страницы поддержки. Сумм здесь нет и не будет — только люди.
+ *
+ * Ошибка чтения не роняет страницу, а даёт нули. Это не глушение проблем, а
+ * порядок выкатки: миграцию 0007 применяют отдельно и позже кода, и сборка
+ * статической /support не должна падать из-за того, что функции в базе ещё
+ * нет. Счётчик — украшение, форма — суть; терять вторую из-за первого нельзя.
+ */
 export async function getSupportStats(): Promise<{
   supporters: number;
   subscriptions: number;
 }> {
   const { data, error } = await supportClient().rpc("support_stats");
-  if (error) fail("Не удалось прочитать счётчик поддержки", error.message);
+  if (error) {
+    console.warn(`[support] счётчик недоступен: ${error.message}`);
+    return { supporters: 0, subscriptions: 0 };
+  }
 
   // Функция объявлена как returns table — PostgREST отдаёт массив из одной строки.
   const row = (Array.isArray(data) ? data[0] : data) as
@@ -145,7 +155,11 @@ export async function getSupportStats(): Promise<{
   };
 }
 
-/** Стена благодарности. Вьюха уже отфильтровала тех, кто не разрешил и не заплатил. */
+/**
+ * Стена благодарности. Вьюха уже отфильтровала тех, кто не разрешил показывать
+ * имя и чей платёж не прошёл. Пустой список при ошибке — по той же причине,
+ * что и нули выше.
+ */
 export async function listPublicSupporters(
   limit = 200,
 ): Promise<{ display_name: string; created_at: string }[]> {
@@ -153,7 +167,10 @@ export async function listPublicSupporters(
     .from("supporters_public")
     .select("display_name,created_at")
     .limit(limit);
-  if (error) fail("Не удалось прочитать стену благодарности", error.message);
+  if (error) {
+    console.warn(`[support] стена благодарности недоступна: ${error.message}`);
+    return [];
+  }
   return (data ?? []) as { display_name: string; created_at: string }[];
 }
 
@@ -421,6 +438,29 @@ export async function getLiveSubscriptionByRef(
     .maybeSingle();
   if (error) fail("Не удалось прочитать подписку", error.message);
   return (data as SubscriptionRow | null) ?? null;
+}
+
+/**
+ * Живая подписка человека у этого провайдера.
+ *
+ * Нужна там, где события провайдера не содержат ссылки на контракт: возврат
+ * lava.top с флагом subscription_cancelled приходит только с почтой, а
+ * подписку закрывать надо.
+ */
+export async function getLiveSubscriptionBySupporter(
+  provider: SupportProviderId,
+  supporterId: string,
+): Promise<SubscriptionRow | null> {
+  const { data, error } = await supportDb()
+    .from("subscriptions")
+    .select(SUBSCRIPTION_FIELDS)
+    .eq("provider", provider)
+    .eq("supporter_id", supporterId)
+    .neq("status", "canceled")
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error) fail("Не удалось прочитать подписку", error.message);
+  return ((data ?? [])[0] as SubscriptionRow | undefined) ?? null;
 }
 
 export async function createSubscription(input: {

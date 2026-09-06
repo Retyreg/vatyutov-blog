@@ -37,6 +37,9 @@ export function SiteHeader({ locale, translationHref }: Props) {
         <Link href={`/${locale}/about`} className="muted-link">
           {strings.navAbout}
         </Link>
+        <Link href={`/${locale}/support`} className="muted-link">
+          {strings.support.nav}
+        </Link>
 
         {translationHref ? (
           <Link

@@ -20,6 +20,17 @@ const FORBIDDEN_NAMES = [
   "REVALIDATE_SECRET",
   "GITHUB_CLIENT_SECRET",
   "ADMIN_SESSION_SECRET",
+  // Поддержка блога. Форма на /support — клиентский компонент, и она тянет за
+  // собой src/lib/support/config.ts; один неверный импорт оттуда — и ключ от
+  // денег или от расшифровки почты уехал бы в браузер.
+  // YOOKASSA_SHOP_ID и LAVATOP_OFFER_*_ID здесь намеренно нет: это
+  // идентификаторы, а не секреты.
+  "YOOKASSA_SECRET_KEY",
+  "LAVATOP_API_KEY",
+  "LAVATOP_WEBHOOK_KEY",
+  "SUPPORT_TOKEN_SECRET",
+  "PII_ENCRYPTION_KEY",
+  "CRON_SECRET",
 ];
 
 /** Значения из окружения — на случай, если секрет заинлайнили без имени. */

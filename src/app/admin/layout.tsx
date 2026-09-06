@@ -33,6 +33,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 <Link href="/admin/posts/new" className="muted-link">
                   Новая статья
                 </Link>
+                <Link href="/admin/support" className="muted-link">
+                  Поддержка
+                </Link>
                 <span className="ml-auto flex items-center gap-4 text-muted">
                   <span className="hidden sm:inline">{session.login}</span>
                   <form action="/api/admin/auth/logout" method="post">
