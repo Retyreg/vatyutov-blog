@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 import { t, type Locale } from "@/lib/i18n";
@@ -25,10 +24,9 @@ import type { SupportProviderId } from "@/lib/support/types";
  * какой контур и какая сумма. Ни одного секрета, ни одного SDK провайдера —
  * config.ts тянет за собой только типы.
  *
- * Код ошибки читается здесь же через useSearchParams, а не приходит
- * пропсом из страницы: страница с searchParams перестала бы быть статической,
- * а она у нас статика с revalidate = 3600. Поэтому компонент оборачивается в
- * <Suspense> на вызывающей стороне.
+ * Хуков, зависящих от запроса, здесь нет намеренно: с useSearchParams форма не
+ * попала бы в статический HTML и появлялась бы только после гидратации.
+ * Сообщение об ошибке живёт отдельно, в SupportError.
  */
 
 const field =
@@ -40,7 +38,6 @@ type Mode = "once" | "monthly";
 
 export function SupportForm({ locale }: { locale: Locale }) {
   const strings = t(locale).support;
-  const error = useSearchParams().get("error");
 
   const [providerId, setProviderId] = useState<SupportProviderId>(DEFAULT_PROVIDER[locale]);
   const [mode, setMode] = useState<Mode>("once");
@@ -58,15 +55,6 @@ export function SupportForm({ locale }: { locale: Locale }) {
 
   return (
     <form method="post" action="/api/support/checkout" className="mt-10 space-y-7">
-      {error ? (
-        <p
-          role="alert"
-          className="rounded border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm"
-        >
-          {strings.errors[error] ?? strings.errors.provider_failed}
-        </p>
-      ) : null}
-
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="provider" value={providerId} />
       <input type="hidden" name="recurring" value={mode} />

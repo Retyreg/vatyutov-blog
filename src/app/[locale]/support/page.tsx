@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { SiteHeader } from "@/components/SiteHeader";
+import { SupportError } from "@/components/SupportError";
 import { SupportForm } from "@/components/SupportForm";
 import { isLocale, LOCALES, otherLocale, t, type Locale } from "@/lib/i18n";
 import { AUTHOR, SITE_URL } from "@/lib/site";
@@ -17,8 +18,10 @@ import { getSupportStats, listPublicSupporters } from "@/lib/support/db";
  * почему-то не дошёл.
  *
  * searchParams страница не читает намеренно: они сделали бы её динамической.
- * Код ошибки после неудачной отправки формы читает сам SupportForm, поэтому он
- * и завёрнут в Suspense.
+ * Код ошибки после неудачной отправки формы читает SupportError — и только он
+ * завёрнут в Suspense. Граница вокруг всей формы выключила бы её пререндер:
+ * useSearchParams отменяет статическую отрисовку всего поддерева до ближайшего
+ * Suspense, и в HTML вместо формы уехала бы пустая заглушка.
  */
 export const revalidate = 3600;
 
@@ -79,9 +82,11 @@ export default async function SupportPage({
 
         <p className="mt-6 text-muted">{strings.lead}</p>
 
-        <Suspense fallback={<div className="mt-10 h-96" />}>
-          <SupportForm locale={typed} />
+        <Suspense fallback={null}>
+          <SupportError locale={typed} />
         </Suspense>
+
+        <SupportForm locale={typed} />
 
         <p className="mt-8 text-sm">
           <Link href={`/${typed}/offer`} className="muted-link">

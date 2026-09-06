@@ -166,6 +166,10 @@ export async function listPublicSupporters(
   const { data, error } = await supportClient()
     .from("supporters_public")
     .select("display_name,created_at")
+    // Порядок задан и во вьюхе, но полагаться на него нельзя: PostgREST шлёт
+    // свой SELECT ... LIMIT поверх неё, а сортировка внутри вьюхи такой запрос
+    // ни к чему не обязывает — вернуться могут произвольные 200 строк.
+    .order("created_at", { ascending: false })
     .limit(limit);
   if (error) {
     console.warn(`[support] стена благодарности недоступна: ${error.message}`);
