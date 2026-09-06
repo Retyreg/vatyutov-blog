@@ -1,9 +1,12 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 
-import { BLOG_CACHE_TAG } from "@/lib/supabase";
+import { BLOG_CACHE_TAG, SUPPORT_CACHE_TAG } from "@/lib/supabase";
 
 /** Маршруты, которые меняет ЛЮБАЯ правка контента, независимо от статьи. */
 export const DERIVED_PATHS = ["/ru", "/en", "/rss/ru.xml", "/rss/en.xml", "/sitemap.xml"];
+
+/** Страницы, на которых видны стена благодарности и счётчик. */
+export const SUPPORT_PATHS = ["/ru/support", "/en/support"];
 
 /**
  * Единая процедура сброса кэша блога. Ею пользуются и /api/revalidate
@@ -32,4 +35,25 @@ export function revalidateBlog(paths: string[] = []): string[] {
     revalidatePath(path);
   }
   return revalidated;
+}
+
+/**
+ * Сброс кэша страницы поддержки. Зовётся вебхуками провайдеров, кроном и
+ * отменой подписки — то есть отовсюду, где меняется число поддержавших или
+ * состав стены благодарности.
+ *
+ * Порядок тот же, что и у revalidateBlog, и по той же причине: сначала тег
+ * данных, потом пути. Наоборот страница перерисовалась бы, подставив в себя
+ * тот же закэшированный ответ PostgREST, который и был причиной вызова.
+ *
+ * Обе локали сбрасываются всегда: счётчик на них общий, и платёж из /ru
+ * меняет цифру на /en тоже.
+ */
+export function revalidateSupport(): string[] {
+  revalidateTag(SUPPORT_CACHE_TAG, { expire: 0 });
+
+  for (const path of SUPPORT_PATHS) {
+    revalidatePath(path);
+  }
+  return SUPPORT_PATHS;
 }
