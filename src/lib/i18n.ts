@@ -27,6 +27,9 @@ type Dict = {
   homeTitle: string;
   homeLead: string;
   aboutTitle: string;
+  offerTitle: string;
+  offerLead: string;
+  offerRequisites: string;
   readingTime: (min: number) => string;
   tagTitle: (tag: string) => string;
   tagsLabel: string;
@@ -56,6 +59,10 @@ const RU: Dict = {
   homeLead:
     "Пишу о том, что проверил на своих продуктах: как принимать решения, когда разработка почти ничего не стоит.",
   aboutTitle: "Обо мне",
+  offerTitle: "Оферта и реквизиты",
+  offerLead:
+    "Условия, на которых вы поддерживаете этот блог, и мои реквизиты. Нажимая кнопку оплаты на странице поддержки, вы соглашаетесь с тем, что написано ниже.",
+  offerRequisites: "Реквизиты",
   readingTime: (min) => `${min} мин чтения`,
   tagTitle: (tag) => `Тег: ${tag}`,
   tagsLabel: "Теги",
@@ -85,6 +92,10 @@ const EN: Dict = {
   homeLead:
     "Notes on what I have actually tested on my own products — how to decide when building costs almost nothing.",
   aboutTitle: "About",
+  offerTitle: "Offer and details",
+  offerLead:
+    "The terms on which you support this blog, and my details. By pressing the payment button on the support page you agree to what is written below.",
+  offerRequisites: "Details",
   readingTime: (min) => `${min} min read`,
   tagTitle: (tag) => `Tag: ${tag}`,
   tagsLabel: "Tags",
