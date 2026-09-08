@@ -25,6 +25,8 @@ type SupportDict = {
   nav: string;
   title: string;
   lead: string;
+  leadWhat: string;
+  leadOpen: string;
   once: string;
   monthly: string;
   monthlyPrice: string;
@@ -41,8 +43,15 @@ type SupportDict = {
   switchToRu: string;
   submit: string;
   submitMonthly: string;
-  soonTitle: string;
-  soonBody: string;
+  onceTitle: string;
+  onceBody: string;
+  monthlyTitle: string;
+  monthlyBody: string;
+  monthlyCancel: string;
+  manageLink: string;
+  howTitle: string;
+  howSteps: string[];
+  soon: string;
   offerLink: string;
   statSupporters: string;
   statMonthly: string;
@@ -143,6 +152,10 @@ const RU: Dict = {
     title: "Поддержать блог",
     lead:
       "Здесь нет рекламы, партнёрских ссылок и платных статей — и не будет: всё, что я пишу, открыто всем и всегда. Блог держится на времени, которое я на него трачу. Если он вам что-то дал, это можно вернуть деньгами.",
+    leadWhat:
+      "Оплата на этой странице — добровольная поддержка блога vatyutov.com. Поддержать можно разово или оформить ежемесячную подписку на поддержку. Это не покупка товара и не оплата консультации: вы платите за то, чтобы блог продолжал существовать, и ничего не заказываете взамен.",
+    leadOpen:
+      "Весь контент остаётся открытым: и статьи, и архив доступны всем и всегда. Оплата не даёт доступа к закрытым материалам — закрытых материалов здесь нет.",
     once: "Разово",
     monthly: "Ежемесячно",
     monthlyPrice: "в месяц, отменить можно в любой момент",
@@ -160,9 +173,22 @@ const RU: Dict = {
     switchToRu: "У меня российская карта",
     submit: "Поддержать",
     submitMonthly: "Подписаться",
-    soonTitle: "Приём платежей ещё настраивается",
-    soonBody:
-      "Форма появится здесь на днях. Если хочется поддержать прямо сейчас — напишите мне, договоримся напрямую.",
+    onceTitle: "Разовая поддержка",
+    onceBody: "Один платёж, дальше ничего не списывается. Частые суммы:",
+    monthlyTitle: "Ежемесячная подписка",
+    monthlyBody:
+      "Списание происходит раз в месяц, тем же способом оплаты, пока вы не отмените подписку.",
+    monthlyCancel:
+      "Отменить можно в любой момент — по личной ссылке управления подпиской, которая приходит сразу после первого платежа. Ссылку потеряли или что-то пошло не так — напишите мне, отменю руками.",
+    manageLink: "Страница управления подпиской",
+    howTitle: "Как это работает",
+    howSteps: [
+      "Оплата проходит на защищённой странице платёжного провайдера — картой или через СБП. Реквизиты карты не проходят через этот сайт и здесь не хранятся.",
+      "Услуга считается оказанной в момент зачисления платежа. Доставка не требуется и не производится: ничего материального не отгружается, файлы и доступы не высылаются.",
+      "Чек приходит на почту, которую вы укажете при оплате. Её запрашивает платёжная система — для чека и на случай возврата.",
+      "Возврат — по письму на почту ниже: с адреса, с которого платили, либо с указанием даты и суммы. Каждый случай решается индивидуально.",
+    ],
+    soon: "скоро",
     offerLink: "Оферта и реквизиты",
     statSupporters: "поддержали",
     statMonthly: "ежемесячно",
@@ -245,6 +271,10 @@ const EN: Dict = {
     title: "Support the blog",
     lead:
       "No ads, no affiliate links, no paywalled posts — and there won't be any: everything I write stays open to everyone. What the blog runs on is the time I put into it. If it gave you something, you can give some of it back.",
+    leadWhat:
+      "Paying on this page is voluntary support for the vatyutov.com blog. You can support it once, or take out a monthly support subscription. This is not a purchase of goods and not payment for consulting: you are paying so the blog keeps existing, and you are not ordering anything in return.",
+    leadOpen:
+      "All content stays open: the writing and the archive are available to everyone, always. Payment grants no access to paywalled material — there is none here.",
     once: "One-off",
     monthly: "Monthly",
     monthlyPrice: "a month, cancel any time",
@@ -262,9 +292,22 @@ const EN: Dict = {
     switchToRu: "I have a Russian card",
     submit: "Support",
     submitMonthly: "Subscribe",
-    soonTitle: "Payments are still being set up",
-    soonBody:
-      "The form will appear here shortly. If you want to support the blog right now, write to me and we will sort it out directly.",
+    onceTitle: "One-off support",
+    onceBody: "A single payment, with nothing charged afterwards. Common amounts:",
+    monthlyTitle: "Monthly subscription",
+    monthlyBody:
+      "You are charged once a month, using the same payment method, until you cancel.",
+    monthlyCancel:
+      "You can cancel at any time — via the personal management link that arrives right after the first payment. Lost the link, or something went wrong? Write to me and I will cancel it by hand.",
+    manageLink: "Subscription management page",
+    howTitle: "How it works",
+    howSteps: [
+      "Payment happens on the payment provider's secure page — by card or via SBP. Card details never pass through this site and are not stored here.",
+      "The service counts as rendered at the moment the payment is credited. No delivery is required or performed: nothing physical is shipped, and no files or access are sent.",
+      "The receipt goes to the email you give at checkout. The payment provider asks for it — for the receipt and in case of a refund.",
+      "Refunds: write to the address below, either from the address you paid with or quoting the date and amount. Every case is decided individually.",
+    ],
+    soon: "soon",
     offerLink: "Offer and details",
     statSupporters: "supporters",
     statMonthly: "monthly",
