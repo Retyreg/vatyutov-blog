@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { t, type Locale } from "@/lib/i18n";
 import {
@@ -33,6 +33,12 @@ import type { SupportProviderId } from "@/lib/support/types";
  * Их может быть один: бординг ЮKassa и офферы lava.top появляются в разное
  * время, и показывать переключатель на контур, который вернёт ошибку, хуже,
  * чем не показывать его вовсе.
+ *
+ * Замок на отправку. Первый же живой платёж пришёл двумя строками с разницей
+ * в 0,2 с: кнопку нажали дважды, пока браузер ждал редирект на страницу
+ * оплаты, и на каждое нажатие ушёл свой счёт в ЮKassa. Человек оплатил один,
+ * второй остался висеть в pending. После первого submit кнопка гаснет —
+ * браузер и так уже идёт по 303, второму нажатию тут делать нечего.
  */
 
 const field =
@@ -57,6 +63,18 @@ export function SupportForm({
 
   const [providerId, setProviderId] = useState<SupportProviderId>(initial);
   const [mode, setMode] = useState<Mode>("once");
+  const [submitting, setSubmitting] = useState(false);
+
+  // Кнопка «Назад» со страницы оплаты часто поднимает страницу из bfcache —
+  // вместе с состоянием React, то есть с уже погашенной кнопкой. pageshow с
+  // persisted — единственный сигнал, что это случилось.
+  useEffect(() => {
+    function restore(event: PageTransitionEvent) {
+      if (event.persisted) setSubmitting(false);
+    }
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
 
   const currency = PROVIDER_CURRENCY[providerId];
   const presets = PRESETS[currency];
@@ -72,7 +90,12 @@ export function SupportForm({
   }
 
   return (
-    <form method="post" action="/api/support/checkout" className="mt-10 space-y-7">
+    <form
+      method="post"
+      action="/api/support/checkout"
+      onSubmit={() => setSubmitting(true)}
+      className="mt-10 space-y-7"
+    >
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="provider" value={providerId} />
       <input type="hidden" name="recurring" value={mode} />
@@ -177,7 +200,8 @@ export function SupportForm({
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <button
           type="submit"
-          className="rounded bg-ink px-5 py-2.5 text-sm font-semibold text-bg!"
+          disabled={submitting}
+          className="rounded bg-ink px-5 py-2.5 text-sm font-semibold text-bg! disabled:cursor-wait disabled:opacity-60"
         >
           {mode === "monthly" ? strings.submitMonthly : strings.submit}
         </button>
