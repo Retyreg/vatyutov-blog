@@ -31,8 +31,12 @@ import { supportReadiness } from "@/lib/support/readiness";
  *
  * Числа берутся только из lib/support/config.ts и форматируются formatAmount:
  * в строках i18n цифр нет, чтобы правка пресета не разъезжалась с текстом.
- * Валюта — по локали, через провайдера по умолчанию: ru → ЮKassa (рубли),
- * en → lava.top (доллары).
+ *
+ * Контур витрины выбирается тем же выражением, что и в SupportForm: провайдер
+ * по умолчанию для локали, если он готов, иначе первый готовый, а когда не
+ * готов ни один — снова дефолт по локали. Иначе, пока залиты ключи только
+ * ЮKassa, английская страница показывала бы форму в рублях, а цены под ней —
+ * в долларах.
  *
  * Статика с часовым фолбэком. Числа и имена меняет вебхук провайдера, и он же
  * сбрасывает кэш через revalidateSupport() — час здесь на случай, если вебхук
@@ -95,8 +99,10 @@ export default async function SupportPage({
   const { providers } = supportReadiness();
   const ready = providers.length > 0;
 
-  /** Валюта витрины: рубли для русской страницы, доллары для английской. */
-  const currency = PROVIDER_CURRENCY[DEFAULT_PROVIDER[typed]];
+  const preferred = DEFAULT_PROVIDER[typed];
+  const provider = providers.includes(preferred) ? preferred : (providers[0] ?? preferred);
+  const currency = PROVIDER_CURRENCY[provider];
+  const methods = provider === "yookassa" ? strings.cardHintRu : strings.cardHintIntl;
 
   const [stats, supporters] = await Promise.all([getSupportStats(), listPublicSupporters()]);
 
@@ -209,6 +215,10 @@ export default async function SupportPage({
 
         <section className="mt-12 border-t border-hairline pt-10">
           <h2 className={heading}>{strings.howTitle}</h2>
+
+          <p className="mt-3 text-muted">
+            {strings.howMethods} {methods}.
+          </p>
 
           <ol className="mt-6 border-t border-hairline">
             {strings.howSteps.map((step, index) => (
