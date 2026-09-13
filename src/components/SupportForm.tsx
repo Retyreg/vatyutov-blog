@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { t, type Locale } from "@/lib/i18n";
@@ -185,6 +186,15 @@ export function SupportForm({
           {providerId === "yookassa" ? strings.cardHintRu : strings.cardHintIntl}
         </span>
       </div>
+
+      {/* Акцепт по оферте: нажатие кнопки оплаты = согласие. Об этом здесь и сказано. */}
+      <p className="-mt-4 text-xs text-muted">
+        {strings.acceptBefore}{" "}
+        <Link href={`/${locale}/offer`} className="muted-link underline">
+          {strings.acceptLink}
+        </Link>
+        .
+      </p>
 
       {/*
         Переключатель контура, а не автоопределение по гео-IP: человек сам
