@@ -50,6 +50,7 @@ type SupportDict = {
   monthlyCancel: string;
   manageLink: string;
   howTitle: string;
+  howMethods: string;
   howSteps: string[];
   soon: string;
   acceptBefore: string;
@@ -184,8 +185,9 @@ const RU: Dict = {
       "Отменить можно в любой момент — по личной ссылке управления подпиской, которая приходит сразу после первого платежа. Ссылку потеряли или что-то пошло не так — напишите мне, отменю руками.",
     manageLink: "Страница управления подпиской",
     howTitle: "Как это работает",
+    howMethods: "Способы оплаты:",
     howSteps: [
-      "Оплата проходит на защищённой странице платёжного провайдера — картой или через СБП. Реквизиты карты не проходят через этот сайт и здесь не хранятся.",
+      "Оплата проходит на защищённой странице платёжного провайдера. Реквизиты карты не проходят через этот сайт и здесь не хранятся.",
       "Услуга считается оказанной в момент зачисления платежа. Доставка не требуется и не производится: ничего материального не отгружается, файлы и доступы не высылаются.",
       "Чек приходит на почту, которую вы укажете при оплате. Её запрашивает платёжная система — для чека и на случай возврата.",
       "Возврат — по письму на почту ниже: с адреса, с которого платили, либо с указанием даты и суммы. Каждый случай решается индивидуально.",
@@ -305,8 +307,9 @@ const EN: Dict = {
       "You can cancel at any time — via the personal management link that arrives right after the first payment. Lost the link, or something went wrong? Write to me and I will cancel it by hand.",
     manageLink: "Subscription management page",
     howTitle: "How it works",
+    howMethods: "Payment methods:",
     howSteps: [
-      "Payment happens on the payment provider's secure page — by international card or PayPal. Card details never pass through this site and are not stored here.",
+      "Payment happens on the payment provider's secure page. Card details never pass through this site and are not stored here.",
       "The service counts as rendered at the moment the payment is credited. No delivery is required or performed: nothing physical is shipped, and no files or access are sent.",
       "The receipt goes to the email you give at checkout. The payment provider asks for it — for the receipt and in case of a refund.",
       "Refunds: write to the address below, either from the address you paid with or quoting the date and amount. Every case is decided individually.",
