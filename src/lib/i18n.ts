@@ -52,6 +52,8 @@ type SupportDict = {
   howTitle: string;
   howSteps: string[];
   soon: string;
+  acceptBefore: string;
+  acceptLink: string;
   offerLink: string;
   statSupporters: string;
   statMonthly: string;
@@ -189,6 +191,8 @@ const RU: Dict = {
       "Возврат — по письму на почту ниже: с адреса, с которого платили, либо с указанием даты и суммы. Каждый случай решается индивидуально.",
     ],
     soon: "скоро",
+    acceptBefore: "Нажимая кнопку оплаты, вы принимаете условия",
+    acceptLink: "оферты",
     offerLink: "Оферта и реквизиты",
     statSupporters: "поддержали",
     statMonthly: "ежемесячно",
@@ -308,6 +312,8 @@ const EN: Dict = {
       "Refunds: write to the address below, either from the address you paid with or quoting the date and amount. Every case is decided individually.",
     ],
     soon: "soon",
+    acceptBefore: "By pressing the payment button you accept the",
+    acceptLink: "offer terms",
     offerLink: "Offer and details",
     statSupporters: "supporters",
     statMonthly: "monthly",

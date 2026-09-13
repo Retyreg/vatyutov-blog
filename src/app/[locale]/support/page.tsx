@@ -103,20 +103,35 @@ export default async function SupportPage({
   /**
    * Кнопка-заглушка. Настоящая кнопка живёт в форме, а эта существует только
    * пока формы нет: человеку видно, что здесь будет и почём.
+   *
+   * Бейдж «скоро» — внутри кнопки, а не рядом: disabled-кнопка выпадает из
+   * таб-ордера, и соседний span скринридер с ней не свяжет. Внутри он входит
+   * в доступное имя — «Поддержать скоро».
+   *
+   * Строка про акцепт стоит под кнопкой, потому что так написано в самой
+   * оферте: «нажатие кнопки оплаты означает согласие». Обещание должно быть
+   * видно там, где кнопка.
    */
   function soonButton(label: string) {
     return (
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="mt-6">
         <button
           type="button"
           disabled
           className="cursor-not-allowed rounded bg-ink px-5 py-2.5 text-sm font-semibold text-bg! opacity-40"
         >
-          {label}
+          {label}{" "}
+          <span className="ml-3 font-mono text-xs font-normal uppercase tracking-wide">
+            {strings.soon}
+          </span>
         </button>
-        <span className="font-mono text-xs uppercase tracking-wide text-muted">
-          {strings.soon}
-        </span>
+        <p className="mt-3 text-xs text-muted">
+          {strings.acceptBefore}{" "}
+          <Link href={`/${typed}/offer`} className="muted-link underline">
+            {strings.acceptLink}
+          </Link>
+          .
+        </p>
       </div>
     );
   }
