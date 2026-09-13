@@ -302,7 +302,7 @@ const EN: Dict = {
     manageLink: "Subscription management page",
     howTitle: "How it works",
     howSteps: [
-      "Payment happens on the payment provider's secure page — by card or via SBP. Card details never pass through this site and are not stored here.",
+      "Payment happens on the payment provider's secure page — by international card or PayPal. Card details never pass through this site and are not stored here.",
       "The service counts as rendered at the moment the payment is credited. No delivery is required or performed: nothing physical is shipped, and no files or access are sent.",
       "The receipt goes to the email you give at checkout. The payment provider asks for it — for the receipt and in case of a refund.",
       "Refunds: write to the address below, either from the address you paid with or quoting the date and amount. Every case is decided individually.",
