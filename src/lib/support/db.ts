@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 import { adminEnv } from "@/lib/admin/env";
+import { withRetry } from "@/lib/fetch-retry";
 import type { Locale } from "@/lib/i18n";
 import { FALLBACK_REVALIDATE_SECONDS, SUPPORT_CACHE_TAG } from "@/lib/supabase";
 import { emailHash, encryptEmail } from "@/lib/support/crypto";
@@ -47,11 +48,14 @@ export function supportClient() {
       db: { schema: "blog" },
       auth: { persistSession: false, autoRefreshToken: false },
       global: {
-        fetch: (input, init) =>
+        // Повтор при 502/503/504 — см. fetch-retry.ts. Клиент только читает
+        // (в том числе rpc support_stats — она STABLE), повтор безопасен.
+        fetch: withRetry((input, init) =>
           fetch(input, {
             ...init,
             next: { tags: [SUPPORT_CACHE_TAG], revalidate: FALLBACK_REVALIDATE_SECONDS },
           }),
+        ),
       },
     },
   );

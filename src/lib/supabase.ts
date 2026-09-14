@@ -1,5 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
+import { withRetry } from "@/lib/fetch-retry";
+
 /**
  * Тег кэша данных для всего блога.
  *
@@ -50,11 +52,14 @@ export function blogClient() {
       db: { schema: "blog" },
       auth: { persistSession: false, autoRefreshToken: false },
       global: {
-        fetch: (input, init) =>
+        // Повтор при 502/503/504 — см. fetch-retry.ts. Клиент только читает,
+        // так что повторить можно любой его запрос.
+        fetch: withRetry((input, init) =>
           fetch(input, {
             ...init,
             next: { tags: [BLOG_CACHE_TAG], revalidate: FALLBACK_REVALIDATE_SECONDS },
           }),
+        ),
       },
     },
   );
