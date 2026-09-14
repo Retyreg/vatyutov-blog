@@ -34,6 +34,10 @@ export function isRetriableResponse(res: Response): boolean {
  * Единственный опт-аут в его коде — наличие `signal` в опциях, поэтому на
  * повторные попытки подставляем свежий сигнал. В ключ data cache он не
  * входит, а 504 туда и так не пишется (кэшируется только status 200).
+ *
+ * Чужой signal не трогаем — но тогда повтор снова упрётся в мемоизацию и
+ * реально в сеть не пойдёт. Сейчас ни один вызов abortSignal() не передаёт;
+ * если появится, ретрай для него нужно будет делать иначе.
  */
 function retryInit(init: RequestInit | undefined): RequestInit {
   if (init?.signal) return init;
