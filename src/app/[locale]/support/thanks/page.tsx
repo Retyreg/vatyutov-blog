@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import { SiteHeader } from "@/components/SiteHeader";
+import { TrackGoalOnMount } from "@/components/TrackGoalOnMount";
 import { isLocale, t, type Locale } from "@/lib/i18n";
 import { manageToken } from "@/lib/support/crypto";
 import { getPaymentById } from "@/lib/support/db";
@@ -51,6 +52,10 @@ export default async function ThanksPage({
   return (
     <>
       <SiteHeader locale={typed} />
+      {/* form_submit — только по подтверждённому провайдером платежу: форма
+          поддержки уходит обычным POST с редиректом, «успешный ответ сервера»
+          для неё — это статус succeeded нашей строки платежа. */}
+      {succeeded ? <TrackGoalOnMount goal="form_submit" /> : null}
 
       <main className="container-prose py-14">
         <h1 className="font-display text-4xl font-extrabold tracking-tight">

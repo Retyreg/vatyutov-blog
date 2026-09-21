@@ -5,6 +5,7 @@ import { Manrope, Inter, JetBrains_Mono } from "next/font/google";
 
 import "../globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
+import { YandexMetrika } from "@/components/YandexMetrika";
 import { isLocale, LOCALES, t, type Locale } from "@/lib/i18n";
 import { AUTHOR, SITE_URL } from "@/lib/site";
 
@@ -80,6 +81,7 @@ export default async function LocaleLayout({
         <div className="flex-1">{children}</div>
         <SiteFooter locale={typed} />
         <Analytics />
+        <YandexMetrika />
       </body>
     </html>
   );

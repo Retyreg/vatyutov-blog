@@ -48,6 +48,7 @@ npm run dev
 | `NEXT_PUBLIC_SUPABASE_URL` | клиент + сервер | URL проекта Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | клиент + сервер | анон-ключ; публичен по устройству, RLS отдаёт только опубликованное |
 | `NEXT_PUBLIC_SITE_URL` | сборка | канонический адрес: `https://vatyutov.com` |
+| `NEXT_PUBLIC_YM_ID` | клиент | ID счётчика Яндекс.Метрики (из `Marketing/Analytics/Web/metrika_sites.json`); пусто → счётчик и цели выключены |
 | `REVALIDATE_SECRET` | только сервер | общий секрет с BlogAdapter в Publisher |
 
 Переменные админки — в разделе [«Админка /admin»](#админка-admin), переменные
