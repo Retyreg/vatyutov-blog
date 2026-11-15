@@ -27,6 +27,12 @@ type SupportDict = {
   lead: string;
   leadWhat: string;
   leadOpen: string;
+  vipTitle: string;
+  vipPrice: string;
+  vipDescription: string;
+  vipPayment: string;
+  vipButton: string;
+  vipEmailSubject: string;
   once: string;
   monthly: string;
   monthlyPrice: string;
@@ -156,9 +162,17 @@ const RU: Dict = {
     lead:
       "Здесь нет рекламы, партнёрских ссылок и платных статей — и не будет: всё, что я пишу, открыто всем и всегда. Блог держится на времени, которое я на него трачу. Если он вам что-то дал, это можно вернуть деньгами.",
     leadWhat:
-      "Оплата на этой странице — добровольная поддержка блога vatyutov.com. Поддержать можно разово или оформить ежемесячную подписку на поддержку. Это не покупка товара и не оплата консультации: вы платите за то, чтобы блог продолжал существовать, и ничего не заказываете взамен.",
+      "Оплата через форму ниже — добровольная поддержка блога vatyutov.com. Поддержать можно разово или оформить ежемесячную подписку на поддержку. Это не покупка товара и не оплата консультации: вы платите за то, чтобы блог продолжал существовать, и ничего не заказываете взамен.",
     leadOpen:
       "Весь контент остаётся открытым: и статьи, и архив доступны всем и всегда. Оплата не даёт доступа к закрытым материалам — закрытых материалов здесь нет.",
+    vipTitle: "VIP-тариф «Фаундер + Live Teardown»",
+    vipPrice: "24 900 ₽ / $270 · не более 10 мест",
+    vipDescription:
+      "Полный доступ к курсу «AI вместо штата»; закрытый 2,5-часовой групповой Zoom-разбор ваших архитектур, графов и MVP с Дмитрием; два персональных видео-фидбэка по вашей идее (модуль 1) и готовому MVP (модуль 6).",
+    vipPayment:
+      "Для бронирования и согласования способа оплаты напишите Дмитрию. Онлайн-оплата VIP на этой странице пока не подключена. Форма поддержки блога ниже не оплачивает VIP.",
+    vipButton: "Написать о VIP-тарифе",
+    vipEmailSubject: "VIP-тариф «Фаундер + Live Teardown»",
     once: "Разово",
     monthly: "Ежемесячно",
     monthlyPrice: "в месяц, отменить можно в любой момент",
@@ -278,9 +292,17 @@ const EN: Dict = {
     lead:
       "No ads, no affiliate links, no paywalled posts — and there won't be any: everything I write stays open to everyone. What the blog runs on is the time I put into it. If it gave you something, you can give some of it back.",
     leadWhat:
-      "Paying on this page is voluntary support for the vatyutov.com blog. You can support it once, or take out a monthly support subscription. This is not a purchase of goods and not payment for consulting: you are paying so the blog keeps existing, and you are not ordering anything in return.",
+      "Payments through the form below are voluntary support for the vatyutov.com blog. You can support it once, or take out a monthly support subscription. This is not a purchase of goods and not payment for consulting: you are paying so the blog keeps existing, and you are not ordering anything in return.",
     leadOpen:
       "All content stays open: the writing and the archive are available to everyone, always. Payment grants no access to paywalled material — there is none here.",
+    vipTitle: "VIP: Founder + Live Teardown",
+    vipPrice: "24,900 RUB / $270 · up to 10 places",
+    vipDescription:
+      "Full access to the AI course, a private 2.5-hour group Zoom review of your architecture, workflows and MVP with Dmitry, and two personal video reviews of your idea (module 1) and completed MVP (module 6).",
+    vipPayment:
+      "Email Dmitry to discuss reserving a place and payment. Online VIP checkout is not yet available on this page. The blog support form below does not pay for VIP.",
+    vipButton: "Contact Dmitry about VIP",
+    vipEmailSubject: "VIP: Founder + Live Teardown",
     once: "One-off",
     monthly: "Monthly",
     monthlyPrice: "a month, cancel any time",

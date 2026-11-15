@@ -151,6 +151,19 @@ export default async function SupportPage({
           {strings.title}
         </h1>
 
+        <section id="vip" className="mt-8 rounded border border-hairline p-6 sm:p-8">
+          <h2 className={heading}>{strings.vipTitle}</h2>
+          <p className="mt-3 font-semibold">{strings.vipPrice}</p>
+          <p className="mt-4 text-muted">{strings.vipDescription}</p>
+          <p className="mt-4 text-muted">{strings.vipPayment}</p>
+          <a
+            href={`mailto:${AUTHOR.email}?subject=${encodeURIComponent(strings.vipEmailSubject)}`}
+            className="mt-5 inline-block rounded bg-ink px-5 py-2.5 text-sm font-semibold text-bg! hover:opacity-80"
+          >
+            {strings.vipButton}
+          </a>
+        </section>
+
         <p className="mt-6 text-muted">{strings.lead}</p>
         <p className="mt-4 text-muted">{strings.leadWhat}</p>
         <p className="mt-4 text-muted">{strings.leadOpen}</p>
